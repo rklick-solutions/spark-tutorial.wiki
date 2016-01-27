@@ -3,8 +3,17 @@
 We are using SparkCommon  from Utils package to run the Examples of  in this tutorial.
 
 ```Scala
-lazy val conf = {new SparkConf(false).setMaster("local[*]").setAppName("Spark Tutorial")  }
+object SparkCommon {
+
+  lazy val conf = {
+    new SparkConf(false)
+      .setMaster("local[*]")
+      .setAppName("Spark Tutorial")
+  }
 
   lazy val sparkContext = new SparkContext(conf)
   lazy val sparkSQLContext = SQLContext.getOrCreate(sparkContext)
-  lazy val streamingContext = StreamingContext.getActive().getOrElse(new StreamingContext(sparkContext, Seconds(2)))
+  lazy val streamingContext = StreamingContext.getActive()
+    .getOrElse(new StreamingContext(sparkContext, Seconds(2)))
+
+}
