@@ -19,4 +19,5 @@ object SparkCommon {
 
 
 }
+```
 [Spark Core](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core)
