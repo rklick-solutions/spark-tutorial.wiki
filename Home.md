@@ -1,6 +1,11 @@
 ### Welcome to the spark-tutorial wiki!
 
-# Spark Core
+# Utils
+We are using SparkCommon class from Utils package for whole Examples in spark-tutorial.
 
+```Scala
+lazy val conf = {new SparkConf(false).setMaster("local[*]").setAppName("Spark Tutorial")  }
 
-https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet
+  lazy val sparkContext = new SparkContext(conf)
+  lazy val sparkSQLContext = SQLContext.getOrCreate(sparkContext)
+  lazy val streamingContext = StreamingContext.getActive().getOrElse(new StreamingContext(sparkContext, Seconds(2)))
