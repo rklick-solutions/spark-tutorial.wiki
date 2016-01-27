@@ -1,7 +1,6 @@
 ### Welcome to the spark-tutorial wiki!
 
-# Utils
-We are using SparkCommon class from Utils package for whole Examples in spark-tutorial.
+We are using SparkCommon  from Utils package to run the Examples of  in this tutorial.
 
 ```Scala
 lazy val conf = {new SparkConf(false).setMaster("local[*]").setAppName("Spark Tutorial")  }
