@@ -16,4 +16,7 @@ object SparkCommon {
   lazy val streamingContext = StreamingContext.getActive()
     .getOrElse(new StreamingContext(sparkContext, Seconds(2)))
 
+
+
 }
+[Spark Core](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core)
