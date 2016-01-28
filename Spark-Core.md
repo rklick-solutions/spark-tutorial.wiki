@@ -1,6 +1,6 @@
 ##### Create RDDs
 
-> There are two ways to create RDDs − parallelizing an existing collection in your driver program, or referencing a  > dataset in an external storage system
+> There are two ways to create RDDs − parallelizing an existing collection in your driver program, or referencing a  dataset in an external storage system
 
 ##### Create RDDs using parallelize() method of SparkContext 
 ```scala
