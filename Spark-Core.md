@@ -202,20 +202,72 @@ reduce(func) Combine the elements of the RDD together in parallel.
 #####collect()
 collect() Return all elements from the RDD.
 ```scala
-val inputElement = sc.parallelize(List(2, 3, 4, 4))
+    val inputElement = sc.parallelize(List(2, 3, 4, 4))
     println(inputElement.collect().mkString(","))
 
 ```
 #####count()
+count() returns a count of the elements the RDD.
+```scala
+val inputCount = sc.parallelize(List(2, 3, 4, 4))
+    println(" count:" + inputCount.count())
+```
 
 #####first()
+Returns the first element of the dataset (similar to take (1)).
+```scala
+val inputFirst =sc.parallelize(List(2, 3, 4, 4))
+    println("fist:"+ inputFirst.first())
+```
+
 #####take()
+take(num) Return num elements from the RDD.
+```scala
+val inputTake = sc.parallelize(List(2, 3, 4, 4))
+    println("take :" + inputTake.take(2).mkString(","))
+```
 #####takeSample()
+```scala
+val takeSampleInput = sc.parallelize(List(2, 3, 4, 4))
+    val takeSampleResult =takeSampleInput.takeSample(true, 1)
+    println("takeSample :" + takeSampleResult.mkString(","))
+```
 #####takeOrdered()
+takeOrdered(num)(ordering) Return num elements based on provided ordering
+```scala
+val inputOrder = sc.parallelize(List(2, 3, 4, 4))
+    println("Take Order :" + inputOrder.takeOrdered(2).mkString(","))
+```
 #####saveAsTextFile()
-#####saveAsSequenceFile()
-#####saveAsObjectFile()
+Write the elements of the dataset as a text file (or set of text files) in a given directory in the local filesystem.
+```scala
+val inputFile = sc.textFile("src/main/resources/test_file.txt") // Load our input data.
+    val count = inputFile.flatMap(line => line.split(" ")) // Split it up into words.
+      .map(word => (word, 1)).reduceByKey(_ + _) // Transform into pairs and count.
+
+    //Save the word count back out to a text file, causing evaluation.
+    count.saveAsTextFile(s"src/main/resources/${UUID.randomUUID()}")
+    println("OK")
+```
+#####lookup(key)
+lookup(key) Return all values associated with the provided key.
+```scala
+    val inputLookUp = sc.parallelize(List((1, 2), (2, 3), (3, 4)))
+    println("Return all values associated with the provided key:" + inputLookUp.lookup(3).mkString(","))
+```
+
 #####countByKey()
+countByKey() Count the number of elements for each key.
+```scala
+val inputAction = sc.parallelize(List((1, 2), (2, 3), (5, 4)))
+    println("countByKey :" + inputAction.countByKey().mkString(","))
+```
+
 #####foreach()
+Runs a function func on each element of the dataset.
+```scala
+val inputForeach = sc.parallelize(List(2, 3, 4, 4))
+    inputForeach.foreach(x => println(x + 1))
+```
 
 
