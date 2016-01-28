@@ -10,14 +10,10 @@ object SparkCommon {
       .setMaster("local[*]")
       .setAppName("Spark Tutorial")
   }
-
   lazy val sparkContext = new SparkContext(conf)
   lazy val sparkSQLContext = SQLContext.getOrCreate(sparkContext)
   lazy val streamingContext = StreamingContext.getActive()
     .getOrElse(new StreamingContext(sparkContext, Seconds(2)))
-
-
-
 }
 ```
 [Spark Core](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core)
