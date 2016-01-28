@@ -135,5 +135,3 @@ empDataFrame.show()
 ```
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/schema.png)
 
-
-####JSON SQL CONTEXT
