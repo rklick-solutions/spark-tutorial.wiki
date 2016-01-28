@@ -33,7 +33,7 @@ val result1 = input.map(x => x + 1)
 println("Mapping:" + result1.collect().mkString(","))
 ```
 Output
-![mapping.png](https://github.com/rklick-solutions/spark-tutorial/wiki/images/mapping.png)
+![map](https://github.com/rklick-solutions/spark-tutorial/wiki/images/map.png)
 
 #####filter()
 filter() transformation  function Return an RDD consisting of only elements
@@ -54,7 +54,7 @@ val flatMapResult = inputLine.flatMap(line => line.split(" "))
 println("flatMap:" + flatMapResult.first())
 ```
 Output
-![flat.png](https://github.com/rklick-solutions/spark-tutorial/wiki/images/flat.png)
+![flatmap.png](https://github.com/rklick-solutions/spark-tutorial/wiki/images/flatmap.png)
 
 #####mapPartitions()
 Similar to map, but runs separately on each partition (block) of the RDD, so func must be of type Iterator<T> ⇒ Iterator<U> when running on an RDD of type T.
@@ -129,7 +129,8 @@ val resultSub = inputSubtract1.subtract(inputSubtract2)
 println("subtract:" + resultSub.collect().mkString(","))
 ```
 Output
-![subtract.png](https://github.com/rklick-solutions/spark-tutorial/wiki/images/subtarct.png)
+![subtract.png](https://github.com/rklick-solutions/spark-tutorial/wiki/images/subtract.png)
+
 #####groupByKey()
 Group values with the same key.
 ```scala
@@ -139,6 +140,7 @@ println("Group values with the same key:" + resultGroupByKey.collect().mkString(
 ```
 Output
 ![group.png](https://github.com/rklick-solutions/spark-tutorial/wiki/images/group.png)
+
 #####reduceByKey()
 Combine values with the same key.
 ```scala
