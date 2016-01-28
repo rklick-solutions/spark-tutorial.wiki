@@ -40,9 +40,9 @@ println("Mapping:" + result1.collect().mkString(","))
 > filter() transformation  function Return an RDD consisting of only elements
 that pass the condition passed to filter()
 ```scala
-val filterinput = sc.parallelize(List(1, 2, 3, 4,5,6,7))
-val filterresult = filterinput.filter(x => x != 1)
-println("Filter:" + filterresult.collect().mkString(","))
+val filterInput = sc.parallelize(List(1, 2, 3, 4,5,6,7))
+val filterResult = filterInput.filter(x => x != 1)
+println("Filter:" + filterResult.collect().mkString(","))
 ```
 
 ![filter.png](https://github.com/rklick-solutions/spark-tutorial/wiki/images/filter.png)
