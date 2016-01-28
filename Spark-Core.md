@@ -57,7 +57,7 @@ Output
 ![flatmap.png](https://github.com/rklick-solutions/spark-tutorial/wiki/images/flatmap.png)
 
 #####mapPartitions()
-Similar to map, but runs separately on each partition (block) of the RDD, so func must be of type Iterator<T> ⇒ Iterator<U> when running on an RDD of type T.
+Similar to map, but runs separately on each partition (block) of the RDD.
 ```scala
 val inputData = sc.parallelize(1 to 9, 3)
 val inputData1 = sc.parallelize(1 to 9)
@@ -76,7 +76,7 @@ val mapPartitionsWithIndexRseult = inputData.mapPartitionsWithIndex((index: Int,
 println("mapPartitionsWithIndex :" + mapPartitionsWithIndexRseult.collect().mkString(","))
 ```
 Output
-![mapPartitionsWithIndex.png](https://github.com/rklick-solutions/spark-tutorial/wiki/images/mapPartitionsWithIndex.png)
+![mapPartitionWithIndex.png](https://github.com/rklick-solutions/spark-tutorial/wiki/images/mapPartitionWithIndex.png)
 
 #####sample()
 Sample a fraction of the data, with or without replacement, using a given random number generator seed.
