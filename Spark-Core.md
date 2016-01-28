@@ -1,7 +1,7 @@
 ### Welcome to the spark-tutorial
 #### Create RDD
 There are two ways to create RDDs − parallelizing an existing collection in your driver program, or referencing a dataset in an external storage system
->Create RDDs using parallelize() method of SparkContext 
+#####Create RDDs using parallelize() method of SparkContext 
 ```scala
 val lines = sc.parallelize(List("pandas", "i like pandas"))
 lines.collect().map(println)
@@ -9,7 +9,7 @@ lines.collect().map(println)
 Output
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/Parallelized.png)
 
-> Create RDDs using External Datasets textFile() method of SparkContext
+#####Create RDDs using External Datasets textFile() method of SparkContext
 ```scala
 val inputFile = sc.textFile("src/main/resources/test_file.txt") // Load our input data.
 val count = inputFile.flatMap(line => line.split(" ")) // Split it up into words.
@@ -17,8 +17,11 @@ val count = inputFile.flatMap(line => line.split(" ")) // Split it up into words
 ```
  Output
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/text.png)
+
 ####RDDOperations
-RDDs support two types of operations: 
+
+####RDDs support two types of operations:
+ 
 #####1.Transformations
 Transformations are operations on RDDs that return a new RDD.
 Some basic common transformations fuctions supported by Spark.
@@ -42,6 +45,7 @@ println("Filter:" + filterresult.collect().mkString(","))
 ```
 Output
 ![filter.png](https://github.com/rklick-solutions/spark-tutorial/wiki/images/filter.png)
+
 #####flatMap()
 Similar to map, but each input item can be mapped to 0 or more output items (so func should return a Seq rather than a single item).
 ```scala
@@ -51,6 +55,7 @@ println("flatMap:" + flatMapResult.first())
 ```
 Output
 ![flat.png](https://github.com/rklick-solutions/spark-tutorial/wiki/images/flat.png)
+
 #####mapPartitions()
 Similar to map, but runs separately on each partition (block) of the RDD, so func must be of type Iterator<T> ⇒ Iterator<U> when running on an RDD of type T.
 ```scala
@@ -61,9 +66,9 @@ println("mapPartition is :" + mapPartitionResult.collect().mkString(","))
 ```
 Output
 ![mapPartition.png](https://github.com/rklick-solutions/spark-tutorial/wiki/images/mapPartition.png)
-#####mapPartitionsWithIndex()
-Similar to map Partitions, but also provides func with an integer value representing the index of the partition, so func must be of type (Int, Iterator<T>) ⇒ Iterator<U> when running on an RDD of type T.
 
+#####mapPartitionsWithIndex()
+Integer of partition number,and Iterator of the elements in that partition.
 ```scala
 val inputData =sc.parallelize(1 to 9 ,3)    
 val mapPartitionsWithIndexRseult = inputData.mapPartitionsWithIndex((index: Int, it: Iterator[Int])
