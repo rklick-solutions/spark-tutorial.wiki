@@ -17,4 +17,205 @@ val inputFile = sc.textFile("src/main/resources/test_file.txt") // Load our inpu
 ```
  Output
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/text.png)
+####RDDOperations
+RDDs support two types of operations: 
+#####1.Transformations
+Transformations are operations on RDDs that return a new RDD.
+Some basic common transformations fuctions supported by Spark.
+#####map()
+Apply a map() function to each element in the RDD and return an RDD of the result.
+```scala
+   val input1 = sc.parallelize(List(1, 2, 3, 4,5,6,7,8,9))
+    val result1 = input.map(x => x + 1)
+    println("Mapping:" + result1.collect().mkString(","))
+```
+Output
+![mapping.png](https://github.com/rklick-solutions/spark-tutorial/wiki/images/mapping.png)
+
+#####filter()
+filter() transformation  function Return an RDD consisting of only elements
+      that pass the condition passed to filter()
+```scala
+val filterinput = sc.parallelize(List(1, 2, 3, 4,5,6,7))
+    val filterresult = filterinput.filter(x => x != 1)
+    println("Filter:" + filterresult.collect().mkString(","))
+```
+Output
+![filter.png](https://github.com/rklick-solutions/spark-tutorial/wiki/images/filter.png)
+#####flatMap()
+Similar to map, but each input item can be mapped to 0 or more output items (so func should return a Seq rather than a single item).
+```scala
+val flatMapLines = sc.parallelize(List("hello VED", "hi"))
+    val flatMapResult = inputLine.flatMap(line => line.split(" "))
+    println("flatMap:" + flatMapResult.first())
+```
+Output
+![flat.png](https://github.com/rklick-solutions/spark-tutorial/wiki/images/flat.png)
+#####mapPartitions()
+Similar to map, but runs separately on each partition (block) of the RDD, so func must be of type Iterator<T> ⇒ Iterator<U> when running on an RDD of type T.
+```scala
+val inputData = sc.parallelize(1 to 9, 3)
+    val inputData1 = sc.parallelize(1 to 9)
+    val mapPartitionResult = inputData.mapPartitions(x => List(x.next).iterator)
+    println("mapPartition is :" + mapPartitionResult.collect().mkString(","))
+```
+Output
+![mapPartition.png](https://github.com/rklick-solutions/spark-tutorial/wiki/images/mapPartition.png)
+#####mapPartitionsWithIndex()
+Similar to map Partitions, but also provides func with an integer value representing the index of the partition, so func must be of type (Int, Iterator<T>) ⇒ Iterator<U> when running on an RDD of type T.
+
+```scala
+    val inputData =sc.parallelize(1 to 9 ,3)    
+    val mapPartitionsWithIndexRseult = inputData.mapPartitionsWithIndex((index: Int, it: Iterator[Int])
+    => it.toList.map(x => index + ", " + x).iterator)
+    println("mapPartitionsWithIndex :" + mapPartitionsWithIndexRseult.collect().mkString(","))
+```
+Output
+![mapPartitionsWithIndex.png](https://github.com/rklick-solutions/spark-tutorial/wiki/images/mapPartitionsWithIndex.png)
+#####sample()
+Sample a fraction of the data, with or without replacement, using a given random number generator seed.
+```scala
+val inputData1 =sc.parallelize(1 to 9 )
+val sampleResult = inputData1.sample(true, .1)
+    println("sample:" + sampleResult.count())
+```
+Output
+![sample.png](https://github.com/rklick-solutions/spark-tutorial/wiki/images/sample.png)
+#####union()
+Returns a new dataset that contains the union of the elements in the source dataset and the argument.
+```scala
+    val inputRdd1 = sc.parallelize(List(1, 2, 3))
+    val inputRdd2 = sc.parallelize(List(3, 5, 7))
+    val resultInputUnion = inputRdd1.union(inputRdd2)
+    println("Union:" + resultInputUnion.collect().mkString(","))
+```
+Output
+![union.png](https://github.com/rklick-solutions/spark-tutorial/wiki/images/union.png)
+#####intersection()
+Returns a new RDD that contains the intersection of elements in the source dataset and the argument.
+```scala
+    val inputRdd1 = sc.parallelize(List(1, 2, 3))
+    val inputRdd2 = sc.parallelize(List(3, 5, 7))
+    val resultIntersection = inputRdd1.intersection(inputRdd2)
+    println("Intersection:" + resultIntersection.collect().mkString(","))
+```
+Output
+![intersection.png](https://github.com/rklick-solutions/spark-tutorial/wiki/images/intersection.png)
+#####distinct()
+Returns a new dataset that contains the distinct elements of the source dataset.
+```scala
+   val distinctInput = sc.parallelize(List(1, 2, 3, 4, 2, 1, 3, 4, 2, 5, 6))
+    val distinctResult = distinctInput.distinct()
+    println("distinct:" + distinctResult.collect().mkString(","))
+```
+Output
+![distinct.png](https://github.com/rklick-solutions/spark-tutorial/wiki/images/distinct.png)
+#####subtract()
+subtract() transformation  function Remove the contents of one RDD(e.g.,remove training data).
+```scala
+    val inputSubtract1 = sc.parallelize(List(1, 2, 3))
+    val inputSubtract2 = sc.parallelize(List(3, 5, 6))
+    val resultSub = inputSubtract1.subtract(inputSubtract2)
+    println("subtract:" + resultSub.collect().mkString(","))
+```
+Output
+![subtract.png](https://github.com/rklick-solutions/spark-tutorial/wiki/images/subtarct.png)
+#####groupByKey()
+When called on a dataset of (K, V) pairs, returns a dataset of (K, Iterable<V>) pairs
+```scala
+val inputTupplesList = sc.parallelize(List((1, 2), (3, 5), (3, 7)))
+    val resultGroupByKey = inputTupplesList.reduceByKey((x, y) => x + y)
+    println("Group values with the same key:" + resultGroupByKey.collect().mkString(","))
+```
+Output
+![group.png](https://github.com/rklick-solutions/spark-tutorial/wiki/images/group.png)
+#####reduceByKey()
+When called on a dataset of (K, V) pairs, returns a dataset of (K, V) pairs where the values for each key are aggregated using the given reduce function func, which must be of type (V, V) ⇒ V. Like in groupByKey, the number of reduce tasks is configurable through an optional second argument.
+```scala
+val inputTupplesIs = sc.parallelize(List((1, 2), (3, 4), (4, 6)))
+    val resultReduceByKey = inputTupplesIs.reduceByKey((x, y) => x + y)
+    println("Combine values with the same Key:" + resultReduceByKey.collect().mkString(","))
+```
+Output
+![combine.png](https://github.com/rklick-solutions/spark-tutorial/wiki/images/combine.png)
+
+#####sortByKey()
+When called on a dataset of (K, V) pairs where K implements Ordered, returns a dataset of (K, V) pairs sorted by keys in ascending or descending order, as specified in the Boolean ascending argument.
+```scala
+val inputTupples = sc.parallelize(List((1, 2), (3, 5), (3, 7)))
+val sortKey = inputTupples.sortByKey()
+    println("sortkey:" + sortKey.collect().mkString(","))
+```
+Output
+![sort.png](https://github.com/rklick-solutions/spark-tutorial/wiki/images/sort.png)
+
+#####join()
+When called on datasets of type (K, V) and (K, W), returns a dataset of (K, (V, W)) pairs with all pairs of elements for each key. 
+```scala
+ val inputTupple1 = sc.parallelize(List((1, 2), (3, 4), (4, 7)))
+    val inputTupple2 = sc.parallelize(List((5, 9)))
+    val resultJoin = inputTupple1.join(inputTupple2)
+println("inner join between two RDDs." + resultJoin.collect().mkString(","))
+```
+Output
+![inner.png](https://github.com/rklick-solutions/spark-tutorial/wiki/images/inner.png)
+#####cogroup()
+When called on datasets of type (K, V) and (K, W), returns a dataset of (K, (Iterable<V>, Iterable<W>)) tuples. This operation is also called group With.
+```scala
+val inputElementTupple1 = sc.parallelize(List((1, 2), (3, 4), (4, 6)))
+    val inpuElementtTupple2 = sc.parallelize(List((4, 9)))
+
+    val resultGroup = inputElementTupple1.cogroup(inputElementTupple1)
+    println("Group data from both RDDs sharing the same key :" + resultGroup.collect().mkString(","))
+```
+Output
+![cog.png](https://github.com/rklick-solutions/spark-tutorial/wiki/images/cog.png)
+#####cartesian()
+When called on datasets of types T and U, returns a dataset of (T, U) pairs (all pairs of elements).
+```scala
+   val inputCartesian1 = sc.parallelize(List(1, 2, 3))
+    val inputCartesian2 = sc.parallelize(List(3, 5, 7))
+    val resultCartesian = inputCartesian1.cartesian(inputCartesian2)
+    println("cartesian:" + resultCartesian.collect().mkString(","))
+```
+Output
+![cartesian.png](https://github.com/rklick-solutions/spark-tutorial/wiki/images/cartesian.png)
+
+
+
+
+
+#####2.Actions
+Actions are operations that return a result to the driver program or write it to storage
+Some basic common actions fuctions supported by Spark.
+#####reduce()
+reduce(func) Combine the elements of the RDD together in parallel.
+```scala
+    val input = sc.parallelize(List(3, 2, 4, 6))
+    val inputs= sc.parallelize(List(2, 4, 2, 3))
+
+    val rUnion = input.union(inputs)
+    val resultReduce = rUnion.reduce((x, y) => x + y)
+    println("reduce:" + resultReduce + " ")
+
+```
+#####collect()
+collect() Return all elements from the RDD.
+```scala
+val inputElement = sc.parallelize(List(2, 3, 4, 4))
+    println(inputElement.collect().mkString(","))
+
+```
+#####count()
+
+#####first()
+#####take()
+#####takeSample()
+#####takeOrdered()
+#####saveAsTextFile()
+#####saveAsSequenceFile()
+#####saveAsObjectFile()
+#####countByKey()
+#####foreach()
+
 
