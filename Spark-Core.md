@@ -78,16 +78,6 @@ println("mapPartitionsWithIndex :" + mapPartitionsWithIndexRseult.collect().mkSt
 Output
 ![mapPartitionWithIndex.png](https://github.com/rklick-solutions/spark-tutorial/wiki/images/mapPartitionWithIndex.png)
 
-#####sample()
-Sample a fraction of the data, with or without replacement, using a given random number generator seed.
-```scala
-val inputData1 =sc.parallelize(1 to 9 )
-val sampleResult = inputData1.sample(true, .1)
-println("sample:" + sampleResult.count())
-```
-Output
-![sample.png](https://github.com/rklick-solutions/spark-tutorial/wiki/images/sample.png)
-
 #####union()
 Returns a new dataset that contains the union of the elements in the source dataset and the argument.
 ```scala
@@ -218,7 +208,7 @@ Output
 collect() Return all elements from the RDD.
 ```scala
 val inputElement = sc.parallelize(List(2, 3, 4, 4))
-println(inputElement.collect().mkString(","))
+println("collect" + inputElement.collect().mkString(","))
 ```
 Output
 ![collect.png](https://github.com/rklick-solutions/spark-tutorial/wiki/images/collect.png)
@@ -286,7 +276,7 @@ Output
 lookup(key) Return all values associated with the provided key.
 ```scala
 val inputLookUp = sc.parallelize(List((1, 2), (2, 3), (3, 4)))
-println("Return all values associated with the provided key:" + inputLookUp.lookup(3).mkString(","))
+println("lookup key:" + inputLookUp.lookup(3).mkString(","))
 ```
 Output
 ![lookup.png](https://github.com/rklick-solutions/spark-tutorial/wiki/images/lookup.png)
