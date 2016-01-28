@@ -241,6 +241,8 @@ Output
 ![take.png](https://github.com/rklick-solutions/spark-tutorial/wiki/images/take.png)
 
 #####takeSample()
+Similar to take, in return type of array with size of n.
+Includes boolean option of with or without replacement and random generator seed.
 ```scala
 val takeSampleInput = sc.parallelize(List(2, 3, 4, 4))
 val takeSampleResult =takeSampleInput.takeSample(true, 1)
