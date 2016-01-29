@@ -49,6 +49,12 @@ object CreatingDataFarmes {
 ```
 ##### DataFrame Operations
 > Here we include some basic examples of structured data processing using DataFrames.
+> As an example, the following creates a DataFrame based on the content of a JSON file.
+> Read a JSON document named _employee.json_ with the following content and generate a table based on the schema in the JSON document.
+
+```scala
+[{"userId" : "1201", "name" : "ved", "age" : "25" , "employeeCode": "E1"},{"userId" : "1202", "name" : "krishna", "age" : "28" , "employeeCode": "E2"},{"userId" : "1203", "name" : "amit", "age" : "39" , "employeeCode": "E3"},{"userId" : "1204", "name" : "sandeep", "age" : "23" , "employeeCode": "E4"},{"userId" : "1205", "name" : "puneet", "age" : "23" , "employeeCode": "E5"}]
+```
 
 ```scala
 
@@ -97,7 +103,7 @@ object DataFrameOperations {
     empDataFrame.select("name").show()
 
     /**
-      * Filter used to
+      * Filter 
       * employees whose age is greater than 23 (age > 23).
       */
     empDataFrame.filter(empDataFrame("age") > 23).show()
@@ -134,4 +140,65 @@ empDataFrame.show()
 
 ```
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/schema.png)
+
+##### Select Method
+
+> Use the following command to fetch name-column among three columns from the DataFrame
+
+```scala
+empDataFrame.select("name").show()
+``` 
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/select.png)
+
+##### Filter Method
+
+> Use the following command to filter whose age is greater than 23 (age > 23)from the DataFrame
+
+```scala
+empDataFrame.filter(empDataFrame("age") > 23).show()
+``` 
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/filterage.png)
+
+> As an example, the following creates a DataFrame based on the content of a text file.
+> Read a text document named _employee.txt_ with the following content and generate a table based on the schema in the text document.
+
+```scala
+1201, sandeep, 25
+1202, krishna, 28
+1203, amit, 39
+1204, ved, 23
+1205, kapil, 23
+```
+```scala
+
+def main(args: Array[String]) {
+
+    // Create RDD and Apply Transformations
+    val empl = sc.textFile("src/main/resources/employee.txt")
+      .map(_.split(","))
+      .map(emp => Employee(emp(0).trim.toInt, emp(1), emp(2).trim.toInt))
+      .toDF()
+
+    /**
+      * Store the DataFrame Data in a Table
+      */
+    empl.registerTempTable("employee")
+
+    /**
+      * Select Query on DataFrame
+      */
+    val records = sqlContext.sql("SELECT * FROM employee")
+
+    /**
+      * To see the result data of allrecords DataFrame 
+      */
+    records.show()
+
+  }
+}
+
+case class Employee(id: Int, name: String, age: Int)
+```
+
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/text1.png)
 
