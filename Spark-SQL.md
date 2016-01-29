@@ -169,6 +169,8 @@ empDataFrame.filter(empDataFrame("age") > 23).show()
 1204, ved, 23
 1205, kapil, 23
 ```
+```scala
+
 def main(args: Array[String]) {
 
     // Create RDD and Apply Transformations
