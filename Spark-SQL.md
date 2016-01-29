@@ -97,7 +97,7 @@ object DataFrameOperations {
     empDataFrame.select("name").show()
 
     /**
-      * Filter used to
+      * Filter 
       * employees whose age is greater than 23 (age > 23).
       */
     empDataFrame.filter(empDataFrame("age") > 23).show()
@@ -134,4 +134,22 @@ empDataFrame.show()
 
 ```
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/schema.png)
+
+##### Select Method
+
+> Use the following command to fetch name-column among three columns from the DataFrame
+
+```scala
+empDataFrame.select("name").show()
+``` 
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/select.png)
+
+##### Filter Method
+
+> Use the following command to filter whose age is greater than 23 (age > 23)from the DataFrame
+
+```scala
+empDataFrame.filter(empDataFrame("age") > 23).show()
+``` 
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/filterage.png)
 
