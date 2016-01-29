@@ -202,3 +202,47 @@ case class Employee(id: Int, name: String, age: Int)
 
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/text1.png)
 
+> As an example, the following creates a DataFrame based on the content of a CSV file.
+> Read a csv document named _cars.csv_ with the following content and generate a table based on the schema in the csv document.
+
+```scala
+year,make,model,comment,blank
+"2012","Tesla","S","No comment",
+
+1997,Ford,E350,"Go get one now they are going fast",
+2015,Chevy,Volt
+```
+```scala
+
+object csvFile {
+
+val sc = SparkCommon.sparkContext
+
+val sqlContext = SparkCommon.sparkSQLContext
+
+def main(args: Array[String]) {
+
+val sqlContext = new SQLContext(sc)
+val df = sqlContext.read
+.format("com.databricks.spark.csv")
+.option("header", "true") // Use first line of all files as header
+.option("inferSchema", "true") // Automatically infer data types
+.load("src/main/resources/cars.csv")
+ df.show()
+ df.printSchema()
+    
+val selectedData = df.select("year", "model")
+selectedData.write
+.format("com.databricks.spark.csv")
+.option("header", "true")
+.save(s"src/main/resources/${UUID.randomUUID()}")
+  println("OK")
+
+  }
+
+}
+```
+
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/csv.png)
+
+
