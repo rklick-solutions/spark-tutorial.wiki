@@ -199,5 +199,6 @@ def main(args: Array[String]) {
 
 case class Employee(id: Int, name: String, age: Int)
 ```
-![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/text.png)
+
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/text1.png)
 
