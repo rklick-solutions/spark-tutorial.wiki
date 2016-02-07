@@ -325,4 +325,75 @@ selectedData.write
 
 ##### Data Frame operations:
 
+##### na()
+
+##### stat()
+
+##### join()
+
+##### sort()
+
+##### orderBy()
+
+##### groupBy()
+
+##### apply()
+
+##### col()
+
+##### as()
+
+##### alias()
+
+##### select()
+
+#####  filter()
+
+##### where()
+
+##### rollup()
+
+##### cube()
+
+##### agg()
+
+##### limit()
+
+##### unionAll()
+
+##### intersect()
+
+##### except()
+
+##### sample()
+
+##### randomSplit()
+
+##### explode()
+
+##### withColumn()
+
+##### withColumnRenamed()
+
+##### drop()
+
+##### dropDuplicates()
+
+##### describe()
+
+
+##### RDDs :
+
+##### map()
+
+##### flatMap()
+
+##### mapPartitions()
+
+#####  foreach()
+
+##### foreachPartition()
+
+
+
 
