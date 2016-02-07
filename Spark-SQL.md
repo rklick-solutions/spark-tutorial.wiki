@@ -298,13 +298,28 @@ selectedData.write
 
 ##### toDF()
 
-##### dtypes
+>  toDF() Returns a new DataFrame with columns renamed. It  can be quite convenient in conversion from a RDD of tuples into a DataFrame with meaningful names.
 
-##### columns
+##### dtypes()
+
+> Returns all column names and their data types as an array.
+
+##### columns ()
+
+> Returns all column names as an array.
 
 ##### cache()
 
+>  cache() explicitly to store the data into memory. Or data stored in a distributed way in the memory by default.
+
+##### persist()
+
+
+> persist() explicitly to store the data into memory. Or data stored in a distributed way in the memory by default.
+
 ##### unpersist()
+
+> unpersist() remove all blocks for it from memory and disk.
 
 
 
