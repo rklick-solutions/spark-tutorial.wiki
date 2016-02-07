@@ -270,27 +270,43 @@ selectedData.write
 
 ##### count()
 
-> Returns the number of rows in the DataFrame.
+> Returns the number of rows.
 
 ##### head()
 
->
+> head () is used to returns first row .
 
 ##### head(n)
 
->
+> head(n) returns first first n rows.
 
 ##### first()
 
->
+> Returns the first row.
 
 ##### collect()
 
->
+> Returns an array that contains all of Rows in this DataFrame.
 
 
 
 ##### Basic DataFrame functions:
+
+##### printSchema()
+
+> If you want to see the Structure (Schema) of the DataFrame, then use the following command.
+
+##### toDF()
+
+##### dtypes
+
+##### columns
+
+##### cache()
+
+##### unpersist()
+
+
 
 ##### Data Frame operations:
 
