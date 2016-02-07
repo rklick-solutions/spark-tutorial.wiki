@@ -247,33 +247,51 @@ selectedData.write
 
 ##### DataFarme API Example Using Different types of Functionality
 
-##### Diiferent type of Data Frame operatios are :
+> Diiferent type of DataFrame operatios are :
 
 ##### Action:
-> Action are operations (such as take, count, first, and so on) that return a value after running a computation on an Data Frame.
+
+> Action are operations (such as take, count, first, and so on) that return a value after running a computation on an DataFrame.
+
 > Some Action Operation with examples:
 
 ##### show()
 
+> If you want to see top 20 rows of DataFrame in a tabular form then use the following command.
+
+
 ##### show(n)
+
+> If you want to see n  rows of DataFrame in a tabular form then use the following command.
 
 ##### take()
 
+> take(n) Returns the first n rows in the DataFrame.
+
 ##### count()
+
+> Returns the number of rows in the DataFrame.
 
 ##### head()
 
+>
+
 ##### head(n)
+
+>
 
 ##### first()
 
+>
+
 ##### collect()
 
-##### show()
+>
 
 
-##### Basic DataFrame functions
 
-##### DAta Frame operations
+##### Basic DataFrame functions:
+
+##### Data Frame operations:
 
 
