@@ -245,4 +245,24 @@ selectedData.write
 
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/csv.png)
 
+##### DataFarme API Example Using Different types of Functionality
+
+##### Diiferent type of Data Frame operatios are :
+
+##### Action:
+> Action are operations (such as take, count, first, and so on) that return a value after running a computation on an Data Frame.
+> Some Action Operation with examples:
+##### show()
+##### show()
+##### show()
+##### show()
+##### show()
+##### show()
+##### show()
+
+
+##### Basic DataFrame functions
+
+##### DAta Frame operations
+
 
