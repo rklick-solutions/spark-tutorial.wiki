@@ -252,12 +252,23 @@ selectedData.write
 ##### Action:
 > Action are operations (such as take, count, first, and so on) that return a value after running a computation on an Data Frame.
 > Some Action Operation with examples:
+
 ##### show()
-##### show()
-##### show()
-##### show()
-##### show()
-##### show()
+
+##### show(n)
+
+##### take()
+
+##### count()
+
+##### head()
+
+##### head(n)
+
+##### first()
+
+##### collect()
+
 ##### show()
 
 
