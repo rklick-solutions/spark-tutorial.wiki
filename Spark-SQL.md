@@ -245,4 +245,227 @@ selectedData.write
 
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/csv.png)
 
+##### DataFarme API Example Using Different types of Functionality
+
+> Diiferent type of DataFrame operatios are :
+
+##### Action:
+
+> Action are operations (such as take, count, first, and so on) that return a value after running a computation on an DataFrame.
+
+> Some Action Operation with examples:
+
+##### show()
+
+> If you want to see top 20 rows of DataFrame in a tabular form then use the following command.
+
+```scala
+
+empDataFrame.show()
+
+```
+
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/showdata.png)
+
+
+
+##### show(n)
+
+> If you want to see n  rows of DataFrame in a tabular form then use the following command.
+
+```scala
+
+empDataFrame.show(n)
+
+```
+
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/shown.png)
+
+##### take()
+
+> take(n) Returns the first n rows in the DataFrame.
+
+```scala
+
+empDataFrame.take(2).foreach(println)
+
+```
+
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/takedata.png)
+
+##### count()
+
+> Returns the number of rows.
+
+```scala
+
+empDataFrame.groupBy("age").count().show()
+
+```
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/countdata.png)
+
+##### head()
+
+> head () is used to returns first row.
+
+```scala
+
+val resultHead = empDataFrame.head()
+
+    println(resultHead.mkString(","))
+
+```
+
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/headdata.png)
+
+
+##### head(n)
+
+> head(n) returns first first n rows.
+
+```scala
+val resultHeadNo = empDataFrame.head(3)
+
+println(resultHeadNo.mkString(","))
+
+```
+
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/headn.png)
+
+
+##### first()
+
+> Returns the first row.
+
+```scala
+val resultFirst = empDataFrame.first()
+
+println("fist:" + resultFirst.mkString(","))
+
+```
+
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/firstdata.png)
+
+
+##### collect()
+
+> Returns an array that contains all of Rows in this DataFrame.
+
+``` scala
+
+val resultCollect = empDataFrame.collect()
+
+println(resultCollect.mkString(","))
+
+```
+
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/collectdata.png)
+
+
+##### Basic DataFrame functions:
+
+##### printSchema()
+
+> If you want to see the Structure (Schema) of the DataFrame, then use the following command.
+
+##### toDF()
+
+>  toDF() Returns a new DataFrame with columns renamed. It  can be quite convenient in conversion from a RDD of tuples into a DataFrame with meaningful names.
+
+##### dtypes()
+
+> Returns all column names and their data types as an array.
+
+##### columns ()
+
+> Returns all column names as an array.
+
+##### cache()
+
+>  cache() explicitly to store the data into memory. Or data stored in a distributed way in the memory by default.
+
+##### persist()
+
+
+> persist() explicitly to store the data into memory. Or data stored in a distributed way in the memory by default.
+
+##### unpersist()
+
+> unpersist() remove all blocks for it from memory and disk.
+
+
+
+##### Data Frame operations:
+
+##### na()
+
+##### stat()
+
+##### join()
+
+##### sort()
+
+##### orderBy()
+
+##### groupBy()
+
+##### apply()
+
+##### col()
+
+##### as()
+
+##### alias()
+
+##### select()
+
+#####  filter()
+
+##### where()
+
+##### rollup()
+
+##### cube()
+
+##### agg()
+
+##### limit()
+
+##### unionAll()
+
+##### intersect()
+
+##### except()
+
+##### sample()
+
+##### randomSplit()
+
+##### explode()
+
+##### withColumn()
+
+##### withColumnRenamed()
+
+##### drop()
+
+##### dropDuplicates()
+
+##### describe()
+
+
+##### RDDs :
+
+##### map()
+
+##### flatMap()
+
+##### mapPartitions()
+
+#####  foreach()
+
+##### foreachPartition()
+
+
+
 
