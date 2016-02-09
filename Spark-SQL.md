@@ -259,35 +259,107 @@ selectedData.write
 
 > If you want to see top 20 rows of DataFrame in a tabular form then use the following command.
 
+```scala
+
+empDataFrame.show()
+
+```
+
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/showdata.png)
+
+
 
 ##### show(n)
 
 > If you want to see n  rows of DataFrame in a tabular form then use the following command.
 
+```scala
+
+empDataFrame.show(n)
+
+```
+
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/shown.png)
+
 ##### take()
 
 > take(n) Returns the first n rows in the DataFrame.
+
+```scala
+
+empDataFrame.take(2).foreach(println)
+
+```
+
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/takedata.png)
 
 ##### count()
 
 > Returns the number of rows.
 
+```scala
+
+empDataFrame.groupBy("age").count().show()
+
+```
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/countdata.png)
+
 ##### head()
 
-> head () is used to returns first row .
+> head () is used to returns first row.
+
+```scala
+
+val resultHead = empDataFrame.head()
+
+    println(resultHead.mkString(","))
+
+```
+
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/headdata.png)
+
 
 ##### head(n)
 
 > head(n) returns first first n rows.
 
+```scala
+val resultHeadNo = empDataFrame.head(3)
+
+println(resultHeadNo.mkString(","))
+
+```
+
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/headn.png)
+
+
 ##### first()
 
 > Returns the first row.
+
+```scala
+val resultFirst = empDataFrame.first()
+
+println("fist:" + resultFirst.mkString(","))
+
+```
+
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/firstdata.png)
+
 
 ##### collect()
 
 > Returns an array that contains all of Rows in this DataFrame.
 
+``` scala
+
+val resultCollect = empDataFrame.collect()
+
+println(resultCollect.mkString(","))
+
+```
+
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/collectdata.png)
 
 
 ##### Basic DataFrame functions:
