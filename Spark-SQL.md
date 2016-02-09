@@ -321,7 +321,7 @@ val resultHead = empDataFrame.head()
 
 ##### head(n)
 
-> head(n) returns first first n rows.
+> head(n) returns first n rows.
 
 ```scala
 val resultHeadNo = empDataFrame.head(3)
