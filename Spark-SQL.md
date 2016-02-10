@@ -397,7 +397,7 @@ val empl = sc.textFile("src/main/resources/employee.txt")
 empDataFrame.dtypes.foreach(println)
 
 ```
-![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/dtpyesdata.png)
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/dtypesdata.png)
 
 ##### columns ()
 
@@ -416,46 +416,10 @@ empDataFrame.columns.foreach(println)
 
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/cachedata.png)
 
-##### persist()
 
-
-> persist() explicitly to store the data into memory. Or data stored in a distributed way in the memory by default.
-
-```scala
-
-val resultCache1 = empDataFrame.filter(empDataFrame("age") > 23)
-
-resultCache1.persist().show()
-```
-![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/persistdata.png)
-
-
-##### unpersist()
-
-> unpersist() remove all blocks for it from memory and disk.
-
-![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/unpersistdata.png)
 
 
 ##### Data Frame operations:
-
-##### na()
-
-> Returns a DataFrameNaFunctions for working with missing data.
-
-![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/nadata.png)
-
-##### stat()
-
-> 
-
-![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/statdata.png)
-
-##### join()
-
-> 
-
-![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/joindata.png)
 
 ##### sort()
 
@@ -464,11 +428,6 @@ resultCache1.persist().show()
 ```scala
 
 empDataFrame.sort($"userId".desc).show()
-
-```
-
-```scala
-empDataFrame.sort($"userId", $"name".desc).show()
 
 ```
 
@@ -496,15 +455,9 @@ empDataFrame.groupBy("age").count().show()
 
 ```
 
-![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/groupdata.png)
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/groupbydata.png)
 
-##### apply()
 
-![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/.png)
-
-##### col()
-
-![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/.png)
 
 ##### as()
 
@@ -637,7 +590,7 @@ empDataFrame2.intersect(empDataFrame).show()
 
 ```
 
-![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/intersection.png)
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/intersectdata.png)
 
 ##### except()
 
