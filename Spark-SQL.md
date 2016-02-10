@@ -637,7 +637,7 @@ empDataFrame2.intersect(empDataFrame).show()
 
 ```
 
-![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/intersectdata.png)
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/intersection.png)
 
 ##### except()
 
@@ -661,9 +661,10 @@ empDataFrame.except(empDataFrame2).show()
 
 val coder: (Int => String) = (arg: Int) => {if (arg < 28) "little" else "big"}
 
-    val sqlfunc = udf(coder)
+val sqlfunc = udf(coder)
 
-    empDataFrame.withColumn("First",sqlfunc(col("age"))).show()
+empDataFrame.withColumn("First",sqlfunc(col("age"))).show()
+
 ```
 
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/withcolumndata.png)
@@ -678,7 +679,7 @@ empDataFrame2.withColumnRenamed("id", "employeeId").show()
 
 ```
 
-![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/withColumnRenamed.png)
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/withcolumnrenameddata.png)
 
 ##### drop()
 
