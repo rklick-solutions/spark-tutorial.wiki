@@ -449,13 +449,13 @@ resultCache1.persist().show()
 
 > 
 
-![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/collectdata.png)
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/statdata.png)
 
 ##### join()
 
 > 
 
-![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/collectdata.png)
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/joindata.png)
 
 ##### sort()
 
