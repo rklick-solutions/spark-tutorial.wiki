@@ -654,7 +654,9 @@ empDataFrame.except(empDataFrame2).show()
 
 
 ##### withColumn()
+
 >  Returns a new DataFrame by adding a column or replacing the existing column that has the same name.
+
 ```scala
 
 val coder: (Int => String) = (arg: Int) => {if (arg < 28) "little" else "big"}
@@ -662,13 +664,19 @@ val coder: (Int => String) = (arg: Int) => {if (arg < 28) "little" else "big"}
     val sqlfunc = udf(coder)
 
     empDataFrame.withColumn("First",sqlfunc(col("age"))).show()
-
-
 ```
+
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/withcolumndata.png)
 
 ##### withColumnRenamed()
+
 > Returns a new DataFrame with a column renamed.
+
+```scala
+
+empDataFrame2.withColumnRenamed("id", "employeeId").show()
+
+```
 
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/withColumnRenamed.png)
 
