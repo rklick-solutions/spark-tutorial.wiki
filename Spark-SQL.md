@@ -538,7 +538,7 @@ empDataFrame.select("age").show()
 
 #####  filter()
 
-> filter the employees whose age is less than 28 (age < 28).
+> filter the employees whose age is greater than 28 (age > 28).
 
 ```scala
 
