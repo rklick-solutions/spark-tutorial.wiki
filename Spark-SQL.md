@@ -368,103 +368,321 @@ println(resultCollect.mkString(","))
 
 > If you want to see the Structure (Schema) of the DataFrame, then use the following command.
 
+```scala
+
+empDataFrame.printSchema()
+```
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/printschemadata.png)
+
 ##### toDF()
 
 >  toDF() Returns a new DataFrame with columns renamed. It  can be quite convenient in conversion from a RDD of tuples into a DataFrame with meaningful names.
+
+```scala
+
+val empl = sc.textFile("src/main/resources/employee.txt")
+      .map(_.split(","))
+      .map(emp => Employee(emp(0).trim.toInt, emp(1), emp(2).trim.toInt))
+      .toDF().show()
+
+```
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/todfdata.png)
 
 ##### dtypes()
 
 > Returns all column names and their data types as an array.
 
+```scala
+
+empDataFrame.dtypes.foreach(println)
+
+```
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/dtpyesdata.png)
+
 ##### columns ()
 
 > Returns all column names as an array.
 
+```scala
+
+empDataFrame.columns.foreach(println)
+
+```
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/columnsdata.png)
+
 ##### cache()
 
 >  cache() explicitly to store the data into memory. Or data stored in a distributed way in the memory by default.
+
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/cachedata.png)
 
 ##### persist()
 
 
 > persist() explicitly to store the data into memory. Or data stored in a distributed way in the memory by default.
 
+```scala
+
+val resultCache1 = empDataFrame.filter(empDataFrame("age") > 23)
+
+resultCache1.persist().show()
+```
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/persistdata.png)
+
+
 ##### unpersist()
 
 > unpersist() remove all blocks for it from memory and disk.
 
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/unpersistdata.png)
 
 
 ##### Data Frame operations:
 
 ##### na()
 
+> Returns a DataFrameNaFunctions for working with missing data.
+
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/nadata.png)
+
 ##### stat()
+
+> 
+
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/collectdata.png)
 
 ##### join()
 
+> 
+
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/collectdata.png)
+
 ##### sort()
+
+> Returns a new DataFrame sorted by the given expressions.
+
+```scala
+empDataFrame.sort($"userId", $"name".desc).show()
+
+```
+
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/shortdata.png)
 
 ##### orderBy()
 
+> Returns a new DataFrame sorted by the specified column(s).
+
+```scala
+
+empDataFrame.orderBy(desc("age")).show()
+
+```
+
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/orderbydata.png)
+
 ##### groupBy()
+
+> counting the number of employees who are of the same age.
+
+```scala
+
+empDataFrame.groupBy("age").count().show()
+
+```
+
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/groupdata.png)
 
 ##### apply()
 
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/.png)
+
 ##### col()
+
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/.png)
 
 ##### as()
 
+> Returns a new DataFrame with an alias set.
+
+```scala
+empDataFrame.select(avg($"age").as("average_age")).show()
+
+```
+
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/asdata.png)
+
 ##### alias()
+
+> Returns a new DataFrame with an alias set. Same as `as`.
+
+
+```scala
+
+empDataFrame.select(avg($"age").alias("average_age")).show()
+
+```
+
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/aliasdata.png)
 
 ##### select()
 
+> To fetch age-column among all columns from the DataFrame.
+
+```scala
+
+empDataFrame.select("age").show()
+
+```
+
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/selectdata.png)
+
 #####  filter()
+
+> filter the employees whose age is less than 28 (age < 28).
+
+```scala
+
+> empDataFrame.filter(empDataFrame("age") > 28).show()
+
+```
+
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/filterdata.png)
 
 ##### where()
 
+
+> Filters age using the given SQL expression.
+
+```scala
+empDataFrame.where($"age" > 25).show()
+
+```
+
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/wheredata.png)
+
 ##### rollup()
+
+> Create a multi-dimensional rollup for the current DataFrame using the specified columns.
+
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/.png)
 
 ##### cube()
 
+> Create a multi-dimensional cube for the current DataFrame using the specified columns,so we can run aggregation on them.
+
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/.png)
+
 ##### agg()
+
+> Aggregates on the entire DataFrame without groups.
+
+```scala
+
+empDataFrame.agg(max($"age")).show()
+
+```
+
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/aggdata.png)
 
 ##### limit()
 
+> Returns a new DataFrame by taking the first n rows.The difference between this function and head is that head returns an array while limit returns a new DataFrame.
+
+``` scala
+
+empDataFrame1.limit(3).show()
+
+```
+
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/limit.png)
+
 ##### unionAll()
+
+> Returns a new DataFrame containing union of rows in this frame and another frame.
+
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/unionalldata.png)
 
 ##### intersect()
 
+> Returns a new DataFrame containing rows only in both this frame and another frame.
+
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/intersectdata.png)
+
 ##### except()
+
+> Returns a new DataFrame containing rows in this frame but not in another frame.
+
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/exceptdata.png)
 
 ##### sample()
 
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/sampledata.png)
+
 ##### randomSplit()
+
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/randomsplitdata.png)
 
 ##### explode()
 
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/explodedata.png)
+
 ##### withColumn()
+> 
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/withcolumndata.png)
 
 ##### withColumnRenamed()
+> Returns a new DataFrame with a column renamed.
+
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/withColumnRenamed.png)
 
 ##### drop()
 
+> Returns a new DataFrame with a column dropped.
+
+```scala
+
+empDataFrame.drop("name").show()
+
+```
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/dropdata.png)
+
 ##### dropDuplicates()
+
+> Returns a new DataFrame that contains only the unique rows from this DataFrame.
+> This is an alias for distinct.
+
+```scala
+
+empDataFrame.dropDuplicates().show()
+
+```
+
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/dropduplicates.png)
 
 ##### describe()
 
+> describe returns a DataFrame containing information such as number of non-null entries (count),mean, standard deviation, and minimum and maximum value for each numerical column.
+
+``` scala
+
+empDataFrame.describe("age").show()
+
+```
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/describe.png)
 
 ##### RDDs :
 
 ##### map()
-
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/mapdata.png)
 ##### flatMap()
-
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/flatmapdata.png)
 ##### mapPartitions()
-
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/mappartitiondata.png)
 #####  foreach()
-
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/foreachdata.png)
 ##### foreachPartition()
+
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/foreachpartitiondata.png)
 
 
 
