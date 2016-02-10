@@ -462,6 +462,12 @@ resultCache1.persist().show()
 > Returns a new DataFrame sorted by the given expressions.
 
 ```scala
+
+empDataFrame.sort($"userId".desc).show()
+
+```
+
+```scala
 empDataFrame.sort($"userId", $"name".desc).show()
 
 ```
@@ -564,13 +570,26 @@ empDataFrame.where($"age" > 25).show()
 
 > Create a multi-dimensional rollup for the current DataFrame using the specified columns.
 
-![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/.png)
+```scala
+empDataFrame1.rollup($"firstName", $"jobTitleName").avg()
+
+```
+
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/rollupdata.png)
 
 ##### cube()
 
 > Create a multi-dimensional cube for the current DataFrame using the specified columns,so we can run aggregation on them.
 
-![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/.png)
+```scala
+empDataFrame1.cube($"employeeCode", $"jobTitleName").agg(Map(
+"salary" -> "avg",
+"age" -> "max")).show()
+
+```
+
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/cubedata.png)
+
 
 ##### agg()
 
@@ -600,11 +619,23 @@ empDataFrame1.limit(3).show()
 
 > Returns a new DataFrame containing union of rows in this frame and another frame.
 
+```scala
+empDataFrame.unionAll(empDataFrame2).show()
+
+
+```
+
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/unionalldata.png)
 
 ##### intersect()
 
 > Returns a new DataFrame containing rows only in both this frame and another frame.
+
+```scala
+
+empDataFrame2.intersect(empDataFrame).show()
+
+```
 
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/intersectdata.png)
 
@@ -612,22 +643,28 @@ empDataFrame1.limit(3).show()
 
 > Returns a new DataFrame containing rows in this frame but not in another frame.
 
+```scala
+
+empDataFrame.except(empDataFrame2).show()
+
+```
+
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/exceptdata.png)
 
-##### sample()
 
-![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/sampledata.png)
-
-##### randomSplit()
-
-![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/randomsplitdata.png)
-
-##### explode()
-
-![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/explodedata.png)
 
 ##### withColumn()
-> 
+>  Returns a new DataFrame by adding a column or replacing the existing column that has the same name.
+```scala
+
+val coder: (Int => String) = (arg: Int) => {if (arg < 28) "little" else "big"}
+
+    val sqlfunc = udf(coder)
+
+    empDataFrame.withColumn("First",sqlfunc(col("age"))).show()
+
+
+```
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/withcolumndata.png)
 
 ##### withColumnRenamed()
@@ -669,21 +706,4 @@ empDataFrame.describe("age").show()
 
 ```
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/describe.png)
-
-##### RDDs :
-
-##### map()
-![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/mapdata.png)
-##### flatMap()
-![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/flatmapdata.png)
-##### mapPartitions()
-![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/mappartitiondata.png)
-#####  foreach()
-![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/foreachdata.png)
-##### foreachPartition()
-
-![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/foreachpartitiondata.png)
-
-
-
 
