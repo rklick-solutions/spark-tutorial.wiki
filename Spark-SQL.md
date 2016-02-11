@@ -363,7 +363,9 @@ empDataFrame.show()
 > Use the following command to fetch name-column among three columns from the DataFrame
 
 ```scala
-empDataFrame.select("name").show()
+
+carDataFrame.select("speed").show()
+
 ``` 
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/select.png)
 
@@ -372,7 +374,9 @@ empDataFrame.select("name").show()
 > Use the following command to filter whose age is greater than 23 (age > 23)from the DataFrame
 
 ```scala
-empDataFrame.filter(empDataFrame("age") > 23).show()
+
+carDataFrame.filter(carDataFrame("speed") > 300).show()
+
 ``` 
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/filterage.png)
 
@@ -725,7 +729,7 @@ carDataFrame.select("speed").show()
 
 #####  filter()
 
-> filter the employees whose age is greater than 300 (speed > 300).
+> filter the employees whose speed is greater than 300 (speed > 300).
 
 ```scala
 
