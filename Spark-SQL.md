@@ -380,41 +380,38 @@ empDataFrame.filter(empDataFrame("age") > 23).show()
 > Read a text document named _employee.txt_ with the following content and generate a table based on the schema in the text document.
 
 ```scala
-1201, sandeep, 25
-1202, krishna, 28
-1203, amit, 39
-1204, ved, 23
-1205, kapil, 23
+1, Grapes, 25
+2, Guava, 28
+3, Gooseberry, 39
+4,  Raisins, 23
+5, Naseberry, 23
 ```
 ```scala
-
-def main(args: Array[String]) {
-
-    // Create RDD and Apply Transformations
-    val empl = sc.textFile("src/main/resources/employee.txt")
+ val empl = sc.textFile("src/main/resources/fruits.txt")
       .map(_.split(","))
-      .map(emp => Employee(emp(0).trim.toInt, emp(1), emp(2).trim.toInt))
+      .map(emp => Fruits(emp(0).trim.toInt, emp(1), emp(2).trim.toInt))
       .toDF()
 
     /**
       * Store the DataFrame Data in a Table
       */
-    empl.registerTempTable("employee")
+    empl.registerTempTable("fruits")
 
     /**
       * Select Query on DataFrame
       */
-    val records = sqlContext.sql("SELECT * FROM employee")
+    val records = sqlContext.sql("SELECT * FROM fruits")
 
     /**
-      * To see the result data of allrecords DataFrame 
+      * To see the result data of allrecords DataFrame
       */
     records.show()
 
   }
 }
 
-case class Employee(id: Int, name: String, age: Int)
+case class Fruits(id: Int, name: String, quantity: Int)
+
 ```
 
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/text1.png)
