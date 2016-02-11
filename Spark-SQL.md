@@ -262,7 +262,7 @@ object ProgrammaticallySchema {
 
 
 
-##### DataFrame Operations:
+##### DataFrame Operations in JSON:
 
 > Here we include some basic examples of structured data processing using DataFrames.
 > As an example, the following creates a DataFrame based on the content of a JSON file.
@@ -380,6 +380,8 @@ carDataFrame.filter(carDataFrame("speed") > 300).show()
 ``` 
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/filterage.png)
 
+##### DataFrame Operations in Text:
+
 > As an example, the following creates a DataFrame based on the content of a text file.
 > Read a text document named _employee.txt_ with the following content and generate a table based on the schema in the text document.
 
@@ -419,6 +421,8 @@ case class Fruits(id: Int, name: String, quantity: Int)
 ```
 
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/text1.png)
+
+##### DataFrame Operations in CSV :
 
 > As an example, the following creates a DataFrame based on the content of a CSV file.
 > Read a csv document named _cars.csv_ with the following content and generate a table based on the schema in the csv document.
