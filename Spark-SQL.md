@@ -649,7 +649,7 @@ val resultCache = carDataFrame.filter(carDataFrame("speed") > 300)
 
 ```scala
 
-carDataFrame.sort($"weight".desc).show()
+carDataFrame.sort($"itemNo".desc).show()
 
 ```
 
