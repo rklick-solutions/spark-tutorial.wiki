@@ -363,7 +363,9 @@ empDataFrame.show()
 > Use the following command to fetch name-column among three columns from the DataFrame
 
 ```scala
-empDataFrame.select("name").show()
+
+carDataFrame.select("speed").show()
+
 ``` 
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/select.png)
 
@@ -372,7 +374,9 @@ empDataFrame.select("name").show()
 > Use the following command to filter whose age is greater than 23 (age > 23)from the DataFrame
 
 ```scala
-empDataFrame.filter(empDataFrame("age") > 23).show()
+
+carDataFrame.filter(carDataFrame("speed") > 300).show()
+
 ``` 
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/filterage.png)
 
@@ -475,7 +479,7 @@ selectedData.write
 
 ```scala
 
-empDataFrame.show()
+carDataFrame.show()
 
 ```
 
@@ -489,7 +493,7 @@ empDataFrame.show()
 
 ```scala
 
-empDataFrame.show(n)
+carDataFrame.show(2)
 
 ```
 
@@ -501,7 +505,7 @@ empDataFrame.show(n)
 
 ```scala
 
-empDataFrame.take(2).foreach(println)
+carDataFrame.take(2).foreach(println)
 
 ```
 
@@ -513,7 +517,7 @@ empDataFrame.take(2).foreach(println)
 
 ```scala
 
-empDataFrame.groupBy("age").count().show()
+carDataFrame.groupBy("speed").count().show()
 
 ```
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/countdata.png)
@@ -524,10 +528,9 @@ empDataFrame.groupBy("age").count().show()
 
 ```scala
 
-val resultHead = empDataFrame.head()
+val resultHead = carDataFrame.head()
 
     println(resultHead.mkString(","))
-
 ```
 
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/headdata.png)
@@ -538,10 +541,9 @@ val resultHead = empDataFrame.head()
 > head(n) returns first n rows.
 
 ```scala
-val resultHeadNo = empDataFrame.head(3)
+val resultHeadNo = carDataFrame.head(3)
 
-println(resultHeadNo.mkString(","))
-
+    println(resultHeadNo.mkString(","))
 ```
 
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/headn.png)
@@ -552,9 +554,9 @@ println(resultHeadNo.mkString(","))
 > Returns the first row.
 
 ```scala
-val resultFirst = empDataFrame.first()
+ val resultFirst = carDataFrame.first()
 
-println("fist:" + resultFirst.mkString(","))
+    println("fist:" + resultFirst.mkString(","))
 
 ```
 
@@ -567,9 +569,9 @@ println("fist:" + resultFirst.mkString(","))
 
 ``` scala
 
-val resultCollect = empDataFrame.collect()
+val resultCollect = carDataFrame.collect()
 
-println(resultCollect.mkString(","))
+    println(resultCollect.mkString(","))
 
 ```
 
@@ -584,7 +586,7 @@ println(resultCollect.mkString(","))
 
 ```scala
 
-empDataFrame.printSchema()
+carDataFrame.printSchema()
 ```
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/printschemadata.png)
 
@@ -594,9 +596,9 @@ empDataFrame.printSchema()
 
 ```scala
 
-val empl = sc.textFile("src/main/resources/employee.txt")
+val car = sc.textFile("src/main/resources/fruits.txt")
       .map(_.split(","))
-      .map(emp => Employee(emp(0).trim.toInt, emp(1), emp(2).trim.toInt))
+      .map(f => Fruit(f(0).trim.toInt, f(1), f(2).trim.toInt))
       .toDF().show()
 
 ```
@@ -608,7 +610,7 @@ val empl = sc.textFile("src/main/resources/employee.txt")
 
 ```scala
 
-empDataFrame.dtypes.foreach(println)
+carDataFrame.dtypes.foreach(println)
 
 ```
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/dtypesdata.png)
@@ -619,7 +621,7 @@ empDataFrame.dtypes.foreach(println)
 
 ```scala
 
-empDataFrame.columns.foreach(println)
+carDataFrame.columns.foreach(println)
 
 ```
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/columnsdata.png)
@@ -627,6 +629,12 @@ empDataFrame.columns.foreach(println)
 ##### cache()
 
 >  cache() explicitly to store the data into memory. Or data stored in a distributed way in the memory by default.
+
+```scala
+val resultCache = carDataFrame.filter(carDataFrame("speed") > 300)
+
+    resultCache.cache().show()
+```
 
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/cachedata.png)
 
@@ -641,7 +649,7 @@ empDataFrame.columns.foreach(println)
 
 ```scala
 
-empDataFrame.sort($"userId".desc).show()
+carDataFrame.sort($"itemNo".desc).show()
 
 ```
 
@@ -653,7 +661,7 @@ empDataFrame.sort($"userId".desc).show()
 
 ```scala
 
-empDataFrame.orderBy(desc("age")).show()
+carDataFrame.orderBy(desc("speed")).show()
 
 ```
 
@@ -661,16 +669,26 @@ empDataFrame.orderBy(desc("age")).show()
 
 ##### groupBy()
 
-> counting the number of employees who are of the same age.
+> counting the number of cars who are of the same speed .
 
 ```scala
 
-empDataFrame.groupBy("age").count().show()
+carDataFrame.groupBy("speed").count().show()
 
 ```
 
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/groupbydata.png)
 
+##### na()
+
+> Returns a DataFrameNaFunctions for working with missing data.
+
+```scala
+
+carDataFrame.na.drop().show()
+
+```
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/nadata.png)
 
 
 ##### as()
@@ -678,7 +696,7 @@ empDataFrame.groupBy("age").count().show()
 > Returns a new DataFrame with an alias set.
 
 ```scala
-empDataFrame.select(avg($"age").as("average_age")).show()
+carDataFrame.select(avg($"speed").as("avg_speed")).show()
 
 ```
 
@@ -691,7 +709,7 @@ empDataFrame.select(avg($"age").as("average_age")).show()
 
 ```scala
 
-empDataFrame.select(avg($"age").alias("average_age")).show()
+carDataFrame.select(avg($"weight").alias("avg_weight")).show()
 
 ```
 
@@ -699,11 +717,11 @@ empDataFrame.select(avg($"age").alias("average_age")).show()
 
 ##### select()
 
-> To fetch age-column among all columns from the DataFrame.
+> To fetch speed-column among all columns from the DataFrame.
 
 ```scala
 
-empDataFrame.select("age").show()
+carDataFrame.select("speed").show()
 
 ```
 
@@ -711,11 +729,11 @@ empDataFrame.select("age").show()
 
 #####  filter()
 
-> filter the employees whose age is greater than 28 (age > 28).
+> filter the employees whose speed is greater than 300 (speed > 300).
 
 ```scala
 
-> empDataFrame.filter(empDataFrame("age") > 28).show()
+carDataFrame.filter(carDataFrame("speed") > 300).show()
 
 ```
 
@@ -727,35 +745,11 @@ empDataFrame.select("age").show()
 > Filters age using the given SQL expression.
 
 ```scala
-empDataFrame.where($"age" > 25).show()
+carDataFrame.where($"speed" > 300).show()
 
 ```
 
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/wheredata.png)
-
-##### rollup()
-
-> Create a multi-dimensional rollup for the current DataFrame using the specified columns.
-
-```scala
-empDataFrame1.rollup($"firstName", $"jobTitleName").avg()
-
-```
-
-![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/rollupdata.png)
-
-##### cube()
-
-> Create a multi-dimensional cube for the current DataFrame using the specified columns,so we can run aggregation on them.
-
-```scala
-empDataFrame1.cube($"employeeCode", $"jobTitleName").agg(Map(
-"salary" -> "avg",
-"age" -> "max")).show()
-
-```
-
-![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/cubedata.png)
 
 
 ##### agg()
@@ -764,7 +758,7 @@ empDataFrame1.cube($"employeeCode", $"jobTitleName").agg(Map(
 
 ```scala
 
-empDataFrame.agg(max($"age")).show()
+carDataFrame.agg(max($"speed")).show()
 
 ```
 
@@ -776,7 +770,7 @@ empDataFrame.agg(max($"age")).show()
 
 ``` scala
 
-empDataFrame1.limit(3).show()
+carDataFrame1.limit(3).show()
 
 ```
 
@@ -787,7 +781,7 @@ empDataFrame1.limit(3).show()
 > Returns a new DataFrame containing union of rows in this frame and another frame.
 
 ```scala
-empDataFrame.unionAll(empDataFrame2).show()
+carDataFrame.unionAll(empDataFrame2).show()
 
 
 ```
@@ -800,8 +794,7 @@ empDataFrame.unionAll(empDataFrame2).show()
 
 ```scala
 
-empDataFrame2.intersect(empDataFrame).show()
-
+carDataFrame1.intersect(carDataFrame).show()
 ```
 
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/intersectdata.png)
@@ -812,7 +805,7 @@ empDataFrame2.intersect(empDataFrame).show()
 
 ```scala
 
-empDataFrame.except(empDataFrame2).show()
+carDataFrame.except(carDataFrame1).show()
 
 ```
 
@@ -826,11 +819,14 @@ empDataFrame.except(empDataFrame2).show()
 
 ```scala
 
-val coder: (Int => String) = (arg: Int) => {if (arg < 28) "little" else "big"}
+val coder: (Int => String) = (arg: Int) => {
+      if (arg < 300) "slow" else "high"
+    }
 
-val sqlfunc = udf(coder)
+    val sqlfunc = udf(coder)
 
-empDataFrame.withColumn("First",sqlfunc(col("age"))).show()
+    carDataFrame.withColumn("First", sqlfunc(col("speed"))).show()
+
 
 ```
 
@@ -843,7 +839,6 @@ empDataFrame.withColumn("First",sqlfunc(col("age"))).show()
 ```scala
 
 empDataFrame2.withColumnRenamed("id", "employeeId").show()
-
 ```
 
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/withcolumnrenameddata.png)
@@ -854,7 +849,7 @@ empDataFrame2.withColumnRenamed("id", "employeeId").show()
 
 ```scala
 
-empDataFrame.drop("name").show()
+carDataFrame.drop("speed").show()
 
 ```
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/dropdata.png)
@@ -866,7 +861,7 @@ empDataFrame.drop("name").show()
 
 ```scala
 
-empDataFrame.dropDuplicates().show()
+carDataFrame.dropDuplicates().show()
 
 ```
 
@@ -878,7 +873,7 @@ empDataFrame.dropDuplicates().show()
 
 ``` scala
 
-empDataFrame.describe("age").show()
+carDataFrame.describe("speed").show()
 
 ```
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/describe.png)
