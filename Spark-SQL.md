@@ -52,7 +52,9 @@ object CreatingDataFarmes {
 
   }
 }
+
 ```
+
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/creatingdataframe.png)
 
 
@@ -132,6 +134,7 @@ object CreatingDatasets {
     people.show()
 
 ```
+
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/datasetclass.png)
 
 ##### SparkSQL supports two different  types methods for converting existing RDDs into DataFrames:
@@ -263,10 +266,10 @@ object ProgrammaticallySchema {
 
 > Here we include some basic examples of structured data processing using DataFrames.
 > As an example, the following creates a DataFrame based on the content of a JSON file.
-> Read a JSON document named _employee.json_ with the following content and generate a table based on the schema in the JSON document.
+> Read a JSON document named _cars.json_ with the following content and generate a table based on the schema in the JSON document.
 
 ```scala
-[{"userId" : "1201", "name" : "ved", "age" : "25" , "employeeCode": "E1"},{"userId" : "1202", "name" : "krishna", "age" : "28" , "employeeCode": "E2"},{"userId" : "1203", "name" : "amit", "age" : "39" , "employeeCode": "E3"},{"userId" : "1204", "name" : "sandeep", "age" : "23" , "employeeCode": "E4"},{"userId" : "1205", "name" : "puneet", "age" : "23" , "employeeCode": "E5"}]
+[{"itemNo" : "1", "name" : "ferrari", "speed" : "259" , "weight": "800"},{"itemNo" : "2", "name" : "jaguar", "speed" : "274" , "weight": "998"},{"itemNo" : "3", "name" : "mercedes", "speed" : "340" , "weight": "1800"},{"itemNo" : "4", "name" : "audi", "speed" : "345" , "weight": "875"},{"itemNo" : "5", "name" : "lamborghini", "speed" : "355" , "weight": "1490"}]
 ```
 
 ```scala
@@ -287,15 +290,14 @@ object DataFrameOperations {
     /**
       * Create the DataFrame
       */
-    val employee = "src/main/resources/employee.json"
+    val cars = "src/main/resources/cars.json"
 
     /**
       * read the JSON document
-      * Use the following command to read the JSON document named employee.json.
-      * The data is shown as a table with the fields − id, name, age and employeeCode.
-      *
+      * Use the following command to read the JSON document named cars.json.
+      * The data is shown as a table with the fields − id, name, speed and weight.
       */
-    val empDataFrame: DataFrame = ssc.read.format("json").options(schemaOptions).load(employee)
+    val empDataFrame: DataFrame = ssc.read.format("json").options(schemaOptions).load(cars)
 
     /**
       * Show the Data
@@ -316,22 +318,24 @@ object DataFrameOperations {
     empDataFrame.select("name").show()
 
     /**
-      * Filter 
-      * employees whose age is greater than 23 (age > 23).
+      * Filter used to
+      * cars whose speed is greater than 300 (speed > 300).
       */
-    empDataFrame.filter(empDataFrame("age") > 23).show()
+    empDataFrame.filter(empDataFrame("speed") > 300).show()
 
     /**
       * groupBy Method
-      * counting the number of employees who are of the same age.
+      * counting the number of cars who are of the same speed.
       */
-    empDataFrame.groupBy("age").count().show()
+    empDataFrame.groupBy("speed").count().show()
 
 
   }
 
 
 }
+
+
 
 ```
 ##### Show the Data
@@ -376,41 +380,38 @@ empDataFrame.filter(empDataFrame("age") > 23).show()
 > Read a text document named _employee.txt_ with the following content and generate a table based on the schema in the text document.
 
 ```scala
-1201, sandeep, 25
-1202, krishna, 28
-1203, amit, 39
-1204, ved, 23
-1205, kapil, 23
+1, Grapes, 25
+2, Guava, 28
+3, Gooseberry, 39
+4,  Raisins, 23
+5, Naseberry, 23
 ```
 ```scala
-
-def main(args: Array[String]) {
-
-    // Create RDD and Apply Transformations
-    val empl = sc.textFile("src/main/resources/employee.txt")
+ val empl = sc.textFile("src/main/resources/fruits.txt")
       .map(_.split(","))
-      .map(emp => Employee(emp(0).trim.toInt, emp(1), emp(2).trim.toInt))
+      .map(emp => Fruits(emp(0).trim.toInt, emp(1), emp(2).trim.toInt))
       .toDF()
 
     /**
       * Store the DataFrame Data in a Table
       */
-    empl.registerTempTable("employee")
+    empl.registerTempTable("fruits")
 
     /**
       * Select Query on DataFrame
       */
-    val records = sqlContext.sql("SELECT * FROM employee")
+    val records = sqlContext.sql("SELECT * FROM fruits")
 
     /**
-      * To see the result data of allrecords DataFrame 
+      * To see the result data of allrecords DataFrame
       */
     records.show()
 
   }
 }
 
-case class Employee(id: Int, name: String, age: Int)
+case class Fruits(id: Int, name: String, quantity: Int)
+
 ```
 
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/text1.png)
