@@ -592,9 +592,9 @@ carDataFrame.printSchema()
 
 ```scala
 
-val empl = sc.textFile("src/main/resources/employee.txt")
+val car = sc.textFile("src/main/resources/fruits.txt")
       .map(_.split(","))
-      .map(emp => Employee(emp(0).trim.toInt, emp(1), emp(2).trim.toInt))
+      .map(f => Fruit(f(0).trim.toInt, f(1), f(2).trim.toInt))
       .toDF().show()
 
 ```
@@ -665,7 +665,7 @@ carDataFrame.orderBy(desc("speed")).show()
 
 ##### groupBy()
 
-> counting the number of employees who are of the same age.
+> counting the number of cars who are of the same speed .
 
 ```scala
 
@@ -713,7 +713,7 @@ carDataFrame.select(avg($"weight").alias("avg_weight")).show()
 
 ##### select()
 
-> To fetch age-column among all columns from the DataFrame.
+> To fetch speed-column among all columns from the DataFrame.
 
 ```scala
 
@@ -725,7 +725,7 @@ carDataFrame.select("speed").show()
 
 #####  filter()
 
-> filter the employees whose age is greater than 28 (age > 28).
+> filter the employees whose age is greater than 300 (speed > 300).
 
 ```scala
 
