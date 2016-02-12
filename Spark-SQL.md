@@ -27,9 +27,6 @@ package com.tutorial.sparksql
 
 import com.tutorial.utils.SparkCommon
 
-/**
-  * Created by ved on 29/1/16.
-  */
 object CreatingDataFarmes {
 
   val sc = SparkCommon.sparkContext
@@ -84,9 +81,6 @@ package com.tutorial.sparksql
 
 import com.tutorial.utils.SparkCommon
 
-/**
-  * Created by ved on 20/1/16.
-  */
 object CreatingDatasets {
 
   val sc = SparkCommon.sparkContext
