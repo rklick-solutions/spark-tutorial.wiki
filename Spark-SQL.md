@@ -194,7 +194,7 @@ case class Fruits(id: Int, name: String, quantity: Int)
 > Creating DataFrame is through programmatic interface that allows you to construct a schema and then apply it to an existing RDD.
 > DataFrame can be created programmatically with three steps.
 > We Create an RDD of Rows from an Original RDD.
-> Create the schema represented by a StructType matching the structure of Rows in the RDD created in Step 1.
+> Create the schema represented by a StructType matching the structure of Rows in the RDD created in Step first.
 > Apply the schema to the RDD of Rows via createDataFrame method provided by SQLContext.
 
 ```scala
