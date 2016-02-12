@@ -57,7 +57,7 @@ println("Filter:" + filterResult.collect().mkString(","))
 > Similar to map, but each input item can be mapped to 0 or more output items (so func should return a Seq rather than a single item).
 
 ```scala
-val flatMapLines = sc.parallelize(List("hello VED", "hi"))
+val flatMapLines = sc.parallelize(List("hello world", "hi"))
 val flatMapResult = inputLine.flatMap(line => line.split(" "))
 println("flatMap:" + flatMapResult.first())
 ```
