@@ -1,10 +1,9 @@
-> This tutorial provides a quick introduction to using Spark. It demonstrates the basic functionality of RDD and DataFrame API.
-> We have tried to cover basics of Spark Core, SQL, Streaming, ML and GraphX programming contexts.
+> This tutorial provides a quick introduction to using Spark. It demonstrates the basic functionality of RDD and DataFrame API.We have tried to cover basics of Spark Core, SQL, Streaming, ML and GraphX programming contexts.
 
 ### Introduction to Apache Spark
 > Apache Spark is a powerful open source processing engine built around speed, ease of use, and sophisticated analytics.It is a cluster computing framework originally developed in the AMPLab at University of California, Berkeley but was later donated to the Apache Software Foundation where it remains today.
 > Apache Spark is a lightning-fast cluster computing technology, designed for fast computation.
-> Apache Spark is a framework for performing general data analytics on distributed computing cluster like Hadoop.
+> It is a framework for performing general data analytics on distributed computing cluster like Hadoop.
 > The main feature of Spark is its in-memory cluster computing that increases the processing speed of an application.
 > It provides in memory computations for increase speed and data process over mapreduce.It runs on top of existing hadoop cluster and access hadoop data store (HDFS), can also process structured data in Hive and Streaming data from HDFS,Flume,Kafka,Twitter.
 
