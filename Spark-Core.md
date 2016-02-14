@@ -1,8 +1,5 @@
-This tutorial provides a quick introduction to using Spark. It demonstrates the basic functionality of RDD and DataFrame API
-
-We have tried to cover basics of Spark Core, SQL, Streaming, ML and GraphX programming contexts.
-
-
+> This tutorial provides a quick introduction to using Spark. It demonstrates the basic functionality of RDD and DataFrame API.
+> We have tried to cover basics of Spark Core, SQL, Streaming, ML and GraphX programming contexts.
 
 ### Welcome to the spark-tutorial
 
