@@ -1,8 +1,45 @@
+This tutorial provides a quick introduction to using Spark. It demonstrates the basic functionality of RDD and DataFrame API
+
+We have tried to cover basics of Spark Core, SQL, Streaming, ML and GraphX programming contexts.
+
+
+
+### Welcome to the spark-tutorial
+
+We are using SparkCommon  from Utils package to run the Examples of  in this tutorial.
+
+```Scala
+object SparkCommon {
+
+  lazy val conf = {
+    new SparkConf(false)
+      .setMaster("local[*]")
+      .setAppName("Spark Tutorial")
+  }
+  lazy val sparkContext = new SparkContext(conf)
+  lazy val sparkSQLContext = SQLContext.getOrCreate(sparkContext)
+  lazy val streamingContext = StreamingContext.getActive()
+    .getOrElse(new StreamingContext(sparkContext, Seconds(2)))
+}
+```
+
+#### Initializing Spark
+
+```scala
+val conf = new SparkConf().setAppName(appName).setMaster(master)
+new SparkContext(conf)
+```
+
+
+`Note:` Only one SparkContext may be active per JVM. You must stop() the active SparkContext before creating a new one.
+
+
 ##### Create RDDs
 
 > There are two ways to create RDDs − parallelizing an existing collection in your driver program, or referencing a  dataset in an external storage system
 
 ##### Create RDDs using parallelize() method of SparkContext 
+
 ```scala
 val lines = sc.parallelize(List("pandas", "i like pandas"))
 lines.collect().map(println)
