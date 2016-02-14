@@ -24,28 +24,43 @@ Check [SparkCommon](https://github.com/rklick-solutions/spark-tutorial/blob/mast
 
 We have tried to cover basics of Spark Core, SQL, Streaming, ML and GraphX programming contexts.
 
-#### RDD Functionality
-* Creations
-* Operations
-* Transformations
-* Actions
+#### [RDD Functionality](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core#rdds-operations)
+
+ [Creations] (https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core#create-rdds)
+
+ [Operations](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core#rdds-operations)
+
+ [Transformations] (https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core#1transformations)
+ [Actions] (https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core#2actions)
 
 For more information [check](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core)
 
 
-#### Spark SQL
-* Create SQL Context
-* Creating DataFrames
-* Creating Datasets
-* Inferring the Schema using Reflection
-* Programmatically Specifying the Schema
-* DataFrame Operations in JSON file
-* DataFrame Operations in Text file
-* DataFrame Operations in CSV file
-* DataFarme API
-* Action
-* Basic DataFrame functions
-* DataFrame Operations
+#### [Spark SQL](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-SQL#spark-sql)
+
+[Create SQL Context](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-SQL#create-sql-context)
+
+[Creating DataFrames](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-SQL#creating-dataframes)
+
+[Creating Datasets](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-SQL#creating-datasets)
+
+[Inferring the Schema using Reflection](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-SQL#1-inferring-the-schema-using-reflection)
+
+[Programmatically Specifying the Schema](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-SQL#2-programmatically-specifying-the-schema)
+
+[DataFrame Operations in JSON file](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-SQL#dataframe-operations-in-json-file)
+
+[DataFrame Operations in Text file](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-SQL#dataframe-operations-in-text-file)
+
+[DataFrame Operations in CSV file](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-SQL#dataframe-operations-in-csv-file)
+
+[DataFarme API](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-SQL#datafarme-api-example-using-different-types-of-functionality)
+
+[Action](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-SQL#action)
+
+[Basic DataFrame functions](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-SQL#basic-dataframe-functions)
+
+[DataFrame Operations](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-SQL#data-frame-operations)
 
 For more information [check](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-SQL)
 
