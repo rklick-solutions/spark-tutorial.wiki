@@ -17,7 +17,7 @@
 * [ Features of Apache Spark](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core#features-of-apache-spark)
 * [Spark Core](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core#spark-core)
 * [Initializing Spark](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core#initializing-spark)
-* [Creations] (https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core#create-rdds)
+* [Create RDDs] (https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core#create-rdds)
 * [RDDs Operations](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core#rdds-operations)
  * [Transformations] (https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core#1transformations)
  * [Actions] (https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core#2actions)
