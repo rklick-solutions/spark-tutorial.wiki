@@ -8,22 +8,14 @@
        | |                                                                                      
        |_|                                                                                      
 ```
-
-This tutorial provides a quick introduction to using Spark. It demonstrates the basic functionality of RDD and DataFrame API
-
-#### Initializing Spark
-
-```scala
-val conf = new SparkConf().setAppName(appName).setMaster(master)
-new SparkContext(conf)
-```
+### Welcome to the spark-tutorial
 
 
-`Note:` Only one SparkContext may be active per JVM. You must stop() the active SparkContext before creating a new one.
 
-We have tried to cover basics of Spark Core, SQL, Streaming, ML and GraphX programming contexts.
 
-#### [RDD Functionality](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core#rdds-operations)
+#### [Spark Core] (https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core#welcome-to-the-spark-tutorial)
+* [Initializing Spark](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core#initializing-spark)
+* [RDD Functionality](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core#rdds-operations)
 * [Creations] (https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core#create-rdds)
 * [Operations](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core#rdds-operations)
 * [Transformations] (https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core#1transformations)
@@ -43,22 +35,3 @@ We have tried to cover basics of Spark Core, SQL, Streaming, ML and GraphX progr
 * [Basic DataFrame functions](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-SQL#basic-dataframe-functions)
 * [DataFrame Operations](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-SQL#data-frame-operations)
 
-### Welcome to the spark-tutorial wiki!
-
-We are using SparkCommon  from Utils package to run the Examples of  in this tutorial.
-
-```Scala
-object SparkCommon {
-
-  lazy val conf = {
-    new SparkConf(false)
-      .setMaster("local[*]")
-      .setAppName("Spark Tutorial")
-  }
-  lazy val sparkContext = new SparkContext(conf)
-  lazy val sparkSQLContext = SQLContext.getOrCreate(sparkContext)
-  lazy val streamingContext = StreamingContext.getActive()
-    .getOrElse(new StreamingContext(sparkContext, Seconds(2)))
-}
-```
-[Spark Core](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core)
