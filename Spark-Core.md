@@ -2,16 +2,18 @@
 > We have tried to cover basics of Spark Core, SQL, Streaming, ML and GraphX programming contexts.
 
 ### Introduction to Apache Spark
-> Apache Spark is a powerful open source processing engine built around speed, ease of use, and sophisticated analytics.It is an open source cluster computing framework originally developed in the AMPLab at University of California, Berkeley but was later donated to the Apache Software Foundation where it remains today.
+> Apache Spark is a powerful open source processing engine built around speed, ease of use, and sophisticated analytics.It is a cluster computing framework originally developed in the AMPLab at University of California, Berkeley but was later donated to the Apache Software Foundation where it remains today.
 > Apache Spark is a lightning-fast cluster computing technology, designed for fast computation.
-> It is a framework for performing general data analytics on distributed computing cluster like Hadoop.
+> Apache Spark is a framework for performing general data analytics on distributed computing cluster like Hadoop.
 > The main feature of Spark is its in-memory cluster computing that increases the processing speed of an application.
->It provides in memory computations for increase speed and data process over mapreduce.It runs on top of existing hadoop cluster and access hadoop data store (HDFS), can also process structured data in Hive and Streaming data from HDFS,Flume,Kafka,Twitter.
+> It provides in memory computations for increase speed and data process over mapreduce.It runs on top of existing hadoop cluster and access hadoop data store (HDFS), can also process structured data in Hive and Streaming data from HDFS,Flume,Kafka,Twitter.
 
 #### Features of Apache Spark
+
 > Some of Spark's features which are really highlighting it in the Big Data world.
 
 ##### 1. Speed
+
 > Spark can be 100x faster than Hadoop for large scale data processing by exploiting in memory computing and other optimizations.
 > Spark makes it possible by reducing number of read/write to disc. It stores this intermediate processing data in-memory. It uses the concept of an Resilient Distributed Dataset (RDD), which allows it to transparently store data on memory and persist it to disc only it’s needed.
 
@@ -36,17 +38,11 @@
 ##### 6.Runs Everywhere
 
 > Spark runs on Hadoop, Mesos, standalone, or in the cloud. It can access diverse data sources including HDFS, Cassandra, HBase, S3.
- 
 
 
+#### Spark Core 
 
-
-
-> 
-
-#### Spark Core
-> 
-Spark Core contains the basic functionality of Spark, including components for task
+> Spark Core contains the basic functionality of Spark, including components for task
 scheduling, memory management, fault recovery, interacting with storage systems,
 and more. Spark Core is also home to the API that defines resilient distributed data‐
 sets (RDDs), which are Spark’s main programming abstraction. RDDs represent a
@@ -72,6 +68,9 @@ object SparkCommon {
 ```
 
 #### Initializing Spark
+
+> Spark program must do is to create a SparkContext object, which tells Spark how to access a cluster. To create a SparkContext you first need to build a SparkConf object that contains information about your application.
+> The appName parameter is a name for your application to show on the cluster UI. master is a Spark, Mesos or YARN cluster URL, or a special “local” string to run in local mode. 
 
 ```scala
 val conf = new SparkConf().setAppName(appName).setMaster(master)
@@ -105,8 +104,11 @@ val count = inputFile.flatMap(line => line.split(" ")) // Split it up into words
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/text.png)
 
 #### RDDs Operations
+> The concept of a resilient distributed dataset (RDD), which is a fault-tolerant collection of elements that can be operated on in parallel.
+> RDDs support two types of operations: transformations, which create a new dataset from an existing one, and actions, which return a value to the driver program after running a computation on the dataset. 
 
 #### RDDs support two types of operations:
+> There are two ways to create RDDs
  
 ##### 1.Transformations
 > Transformations are operations on RDDs that return a new RDD.
