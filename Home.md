@@ -16,7 +16,7 @@
 #### [Spark Core] (https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core#welcome-to-the-spark-tutorial)
 * [Initializing Spark](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core#initializing-spark)
 * [Creations] (https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core#create-rdds)
-* [RDD Functionality](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core#rdds-operations)
+* [RDDs Operations](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core#rdds-operations)
  * [Transformations] (https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core#1transformations)
  * [Actions] (https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core#2actions)
 
