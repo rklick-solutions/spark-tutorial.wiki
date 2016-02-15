@@ -265,7 +265,8 @@ object ProgrammaticallySchema {
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/programmaticallydata.png)
 
 
-
+#### Data Sources
+> Spark SQL supports a number of structured data sources. These sources include Hive tables, JSON, and Parquet files.Spark SQL supports operating on a variety of data sources through the DataFrame interface. A DataFrame can be operated on as normal RDDs and can also be registered as a temporary table. Registering a DataFrame as a table allows you to run SQL queries over its data.
 
 
 ##### DataFrame Operations in JSON file:
