@@ -72,7 +72,7 @@ object SparkCommon {
 > The appName parameter is a name for your application to show on the cluster UI. master is a Spark, Mesos or YARN cluster URL, or a special “local” string to run in local mode. 
 
 ```scala
-val conf = new SparkConf().setAppName(appName).setMaster(master)
+val conf = new SparkConf().setAppName("appName").setMaster("master")
 new SparkContext(conf)
 ```
 
