@@ -140,7 +140,10 @@ object CreatingDatasets {
 
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/datasetclass.png)
 
-##### SparkSQL supports two different  types methods for converting existing RDDs into DataFrames:
+
+##### Interoperating with RDDs
+
+>  SparkSQL supports two different  types methods for converting existing RDDs into DataFrames:
 
 
 ###### 1. Inferring the Schema using Reflection:
