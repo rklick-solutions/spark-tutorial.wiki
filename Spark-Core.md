@@ -107,8 +107,7 @@ val count = inputFile.flatMap(line => line.split(" ")) // Split it up into words
 > RDDs support two types of operations: transformations, which create a new dataset from an existing one, and actions, which return a value to the driver program after running a computation on the dataset. 
 
 #### RDDs support two types of operations:
-> There are two ways to create RDDs
- 
+
 ##### 1.Transformations
 > Transformations are operations on RDDs that return a new RDD.
 > Some basic common transformations fuctions supported by Spark.
