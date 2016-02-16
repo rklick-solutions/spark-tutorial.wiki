@@ -1,26 +1,14 @@
-```
-                               _               _             _                    _           _ 
-                              | |             | |           | |                  (_)         | |
-  ___   _ __     __ _   _ __  | | __  ______  | |_   _   _  | |_    ___    _ __   _    __ _  | |
- / __| | '_ \   / _` | | '__| | |/ / |______| | __| | | | | | __|  / _ \  | '__| | |  / _` | | |
- \__ \ | |_) | | (_| | | |    |   <           | |_  | |_| | | |_  | (_) | | |    | | | (_| | | |
- |___/ | .__/   \__,_| |_|    |_|\_\           \__|  \__,_|  \__|  \___/  |_|    |_|  \__,_| |_|
-       | |                                                                                      
-       |_|                                                                                      
-```
+
 ### Welcome to the spark-tutorial
-
-
-
-
-####  [Introduction to Apache Spark] (https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core#introduction-to-apache-spark)
-* [ Features of Apache Spark](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core#features-of-apache-spark)
-* [Spark Core](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core#spark-core)
-* [Initializing Spark](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core#initializing-spark)
-* [Create RDDs] (https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core#create-rdds)
-* [RDDs Operations](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core#rdds-operations)
- * [Transformations] (https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core#1transformations)
- * [Actions] (https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core#2actions)
+* [ Core](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core#core)
+  * [Introduction ] (https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core#introduction)
+  * [ Features ](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core#features)
+  * [Initializing ](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core#initializing)
+  * [ RDDs] (https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core#rdds)
+   * [create] (https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core#create)
+   * [Operations](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core#operations)
+    * [Transformations] (https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core#1transformations)
+    * [Actions] (https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core#2actions)
 
 #### [Spark SQL](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-SQL#spark-sql)
 * [Overview](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-SQL#overview)
