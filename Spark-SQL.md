@@ -14,7 +14,7 @@ val sc = SparkCommon.sparkContext
 val sqlContext = new org.apache.spark.sql.SQLContext(sc)
 ```
 
-##### Basic 
+##### Basic Query 
 > Spark SQL can load JSON files and infer the schema based on that data. Here is the code to load the json files, register the data in the temp table called "Cars1" and print out the schema based on that.
 > To make a query against a table, we call the sql() method on the SQLContext. The first thing we need to do is tell Spark SQL about some data to query. In this case we will load some Cars data from JSON, and give it a name by
 registering it as a “Cars1” so we can query it with SQL.
@@ -52,16 +52,14 @@ case class Cars1(name: String)
 
 ```
 
-#### DataFrames
+### DataFrames
 > A DataFrame is a distributed collection of data organized into named columns.DataFrames can be constructed from a wide array of sources such as: structured data files, tables in Hive, external databases, or existing RDDs.
 
 
-#### Dataset
-
-> Dataset is a new experimental interface that tries to provide the benefits of RDDs (strong typing, ability to use powerful lambda functions) with the benefits of Spark SQL’s optimized execution engine. Dataset can be constructed from JVM objects and then manipulated using functional transformations (map, flatMap, filter, etc.).
 
 
-##### Creating DataFrames
+
+#### Creating DataFrames
 
 > A DataFrame is a distributed collection of data, which is organized into named columns. Conceptually, it is equivalent to relational tables with good optimization techniques.
 > A DataFrame can be constructed from an array of different sources such as Hive tables, Structured Data files, external databases, or existing RDDs.
@@ -104,417 +102,6 @@ object CreatingDataFarmes {
 
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/creatingdataframe.png)
 
-
-##### Creating Datasets:
-
-> A Dataset is a strongly-typed, immutable collection of objects that are mapped to a relational schema.
-> Datasets are similar to RDDs, however, instead of using Java Serialization they use a specialized Encoder to serialize the objects for processing or transmitting over the network.
-> Dataset API is a new concept called an encoder, which is responsible for converting between JVM objects and tabular representation.
-> Dataset support for automatically generating encoders for a wide variety of types, including primitive types (e.g. String, Integer, Long), Scala case classes, and Java Beans.
-> Here we are using  text document named _test_file.txt_ with the following content and generate a table based on the schema in the text document.
-
-```scala
-
-JSON is a popular semistructured data format. The simplest way to load JSON data is
-by loading the data as a text file and then mapping over the values with a JSON
-parser. Likewise, we can use our preferred JSON serialization library to write out the
-values to strings, which we can then write out.
- In Java and Scala we can also work
-with JSON data using a custom Hadoop format.
- “JSON” on page 172 also shows how to
-load JSON data with Spark SQL.
-
-```
-
-```scala
-package com.tutorial.sparksql
-
-import com.tutorial.utils.SparkCommon
-
-object CreatingDatasets {
-
-  val sc = SparkCommon.sparkContext
-  val sqlContext = new org.apache.spark.sql.SQLContext(sc)
-
-  def main(args: Array[String]) {
-
-    import sqlContext.implicits._
-
-    val lines = sqlContext.read.text("src/main/resources/test_file.txt").as[String]
-    val words = lines
-      .flatMap(_.split(" "))
-      .filter(_ != "")
-      .groupBy(_.toLowerCase)
-      .count()
-      .show()
-
-  }
-}
-
-
-```
-
-![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/creatingdataset.png)
-
-
->  Encoders are also created for case classes.
-
-```scala
-    case class Cars(name: String, kph: Long)
-    val ds = Seq(Cars("lamborghini", 32)).toDS()
-    ds.show()
-```
-![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/encoderdata.png)
-
-> DataFrames can be converted to a Dataset by providing a class.
-> Mapping will be done by name.
-     
-```scala
-
-   case class Cars(name: String, kph: Long)
-
-    val people = sqlContext.read.json("src/main/resources/cars.json").as[Cars]
-    
-    people.show()
-
-```
-
-![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/datasetclass.png)
-
-
-##### Interoperating with RDDs
-
->  SparkSQL supports two different  types methods for converting existing RDDs into DataFrames:
-
-
-###### 1. Inferring the Schema using Reflection:
-
-
-> The Scala interface for Spark SQL supports automatically converting an RDD containing case classes to a DataFrame.
-> The case class defines the schema of the table.
-> The names of the arguments to the case class are read using reflection and they become the names of the columns.
-> RDD can be implicitly converted to a DataFrame and then be registered as a table.
-> Tables can be used in subsequent SQL statements.
-
-```scala
-
-object InferringTheSchema {
-
-  val sc = SparkCommon.sparkContext
-
-  val sqlContext = SparkCommon.sparkSQLContext
-
-  import sqlContext.implicits._
-
-  def main(args: Array[String]) {
-
-    /**
-      * Create RDD and Apply Transformations
-      */
-
-    val empl = sc.textFile("src/main/resources/fruits.txt")
-      .map(_.split(","))
-      .map(emp => Fruits(emp(0).trim.toInt, emp(1), emp(2).trim.toInt))
-      .toDF()
-
-    /**
-      * Store the DataFrame Data in a Table
-      */
-    empl.registerTempTable("fruits")
-
-    /**
-      * Select Query on DataFrame
-      */
-    val records = sqlContext.sql("SELECT * FROM fruits")
-
-    /**
-      * To see the result data of allrecords DataFrame
-      */
-    records.show()
-
-  }
-}
-
-case class Fruits(id: Int, name: String, quantity: Int)
-
-```
-
-![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/inferringdataframe.png)
-
-
-###### 2. Programmatically Specifying the Schema:
-
-> Creating DataFrame is through programmatic interface that allows you to construct a schema and then apply it to an existing RDD.
-> DataFrame can be created programmatically with three steps.
-> We Create an RDD of Rows from an Original RDD.
-> Create the schema represented by a StructType matching the structure of Rows in the RDD created in Step first.
-> Apply the schema to the RDD of Rows via createDataFrame method provided by SQLContext.
-
-```scala
-
-object ProgrammaticallySchema {
-  val sc = SparkCommon.sparkContext
-  val schemaOptions = Map("header" -> "true", "inferSchema" -> "true")
-
-  //sc is an existing SparkContext.
-  val sqlContext = new org.apache.spark.sql.SQLContext(sc)
-
-  def main(args: Array[String]) {
-
-    // Create an RDD
-    val fruit = sc.textFile("src/main/resources/fruits.txt")
-
-    // The schema is encoded in a string
-    val schemaString = "id name"
-
-    // Generate the schema based on the string of schema
-    val schema =
-      StructType(
-        schemaString.split(" ").map(fieldName => StructField(fieldName, StringType, true)))
-
-    schema.foreach(println)
-
-    // Convert records of the RDD (fruit) to Rows.
-    val rowRDD = fruit.map(_.split(",")).map(p => Row(p(0), p(1).trim))
-
-    rowRDD.foreach(println)
-
-    // Apply the schema to the RDD.
-    val fruitDataFrame = sqlContext.createDataFrame(rowRDD, schema)
-
-    fruitDataFrame.foreach(println)
-
-    // Register the DataFrames as a table.
-    fruitDataFrame.registerTempTable("fruit")
-
-    /**
-      * SQL statements can be run by using the sql methods provided by sqlContext.
-      */
-    val results = sqlContext.sql("SELECT * FROM fruit")
-    results.show()
-
-
-  }
-
-
-}
-
-
-
-```
-
-![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/programmaticallydata.png)
-
-
-#### Data Sources
-> Spark SQL supports a number of structured data sources. These sources include Hive tables, JSON, and Parquet files.Spark SQL supports operating on a variety of data sources through the DataFrame interface. A DataFrame can be operated on as normal RDDs and can also be registered as a temporary table. Registering a DataFrame as a table allows you to run SQL queries over its data.
-
-
-##### DataFrame Operations in JSON file:
-
-> Here we include some basic examples of structured data processing using DataFrames.
-> As an example, the following creates a DataFrame based on the content of a JSON file.
-> Read a JSON document named _cars.json_ with the following content and generate a table based on the schema in the JSON document.
-
-```scala
-[{"itemNo" : 1, "name" : "ferrari", "speed" : 259 , "weight": 800},  {"itemNo" : 2, "name" : "jaguar", "speed" : 274 , "weight":998},  {"itemNo" : 3, "name" : "mercedes", "speed" : 340 , "weight": 1800},  {"itemNo" : 4, "name" : "audi", "speed" : 345 , "weight": 875},  {"itemNo" : 5, "name" : "lamborghini", "speed" : 355 , "weight": 1490}]
-
-```
-
-```scala
-
-object DataFrameOperations {
-
-  val sc = SparkCommon.sparkContext
-
-  /**
-    * Use the following command to create SQLContext.
-    */
-  val ssc = SparkCommon.sparkSQLContext
-
-  val schemaOptions = Map("header" -> "true", "inferSchema" -> "true")
-
-  def main(args: Array[String]) {
-
-    /**
-      * Create the DataFrame
-      */
-    val cars = "src/main/resources/cars.json"
-
-    /**
-      * read the JSON document
-      * Use the following command to read the JSON document named cars.json.
-      * The data is shown as a table with the fields − itemNo, name, speed and weight.
-      */
-    val empDataFrame: DataFrame = ssc.read.format("json").options(schemaOptions).load(cars)
-
-    /**
-      * Show the Data
-      * If you want to see the data in the DataFrame, then use the following command.
-      */
-    empDataFrame.show()
-
-    /**
-      * printSchema Method
-      * If you want to see the Structure (Schema) of the DataFrame, then use the following command
-      */
-    empDataFrame.printSchema()
-
-    /**
-      * Select Method
-      * Use the following command to fetch name-column among three columns from the DataFrame
-      */
-    empDataFrame.select("name").show()
-
-    /**
-      * Filter used to
-      * cars whose speed is greater than 300 (speed > 300).
-      */
-    empDataFrame.filter(empDataFrame("speed") > 300).show()
-
-    /**
-      * groupBy Method
-      * counting the number of cars who are of the same speed.
-      */
-    empDataFrame.groupBy("speed").count().show()
-
-
-  }
-
-
-}
-
-
-
-```
-##### Show the Data
-
-> If you want to see the data in the DataFrame, then use the following command.
-
-```scala
-
-empDataFrame.show()
-```
-![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/show.png)
-
-##### printSchema Method
-
-> If you want to see the Structure (Schema) of the DataFrame, then use the following command
-
-```scala
- empDataFrame.printSchema()
-
-```
-![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/schema.png)
-
-##### Select Method
-
-> Use the following command to fetch name-column among three columns from the DataFrame
-
-```scala
-
-carDataFrame.select("speed").show()
-
-``` 
-![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/select.png)
-
-##### Filter Method
-
-> Use the following command to filter whose speed is greater than 300 (speed > 300)from the DataFrame
-
-```scala
-
-carDataFrame.filter(carDataFrame("speed") > 300).show()
-
-``` 
-![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/filterage.png)
-
-##### DataFrame Operations in Text file:
-
-> As an example, the following creates a DataFrame based on the content of a text file.
-> Read a text document named _employee.txt_ with the following content and generate a table based on the schema in the text document.
-
-```scala
-1, Grapes, 25
-2, Guava, 28
-3, Gooseberry, 39
-4,  Raisins, 23
-5, Naseberry, 23
-```
-```scala
- val empl = sc.textFile("src/main/resources/fruits.txt")
-      .map(_.split(","))
-      .map(emp => Fruits(emp(0).trim.toInt, emp(1), emp(2).trim.toInt))
-      .toDF()
-
-    /**
-      * Store the DataFrame Data in a Table
-      */
-    empl.registerTempTable("fruits")
-
-    /**
-      * Select Query on DataFrame
-      */
-    val records = sqlContext.sql("SELECT * FROM fruits")
-
-    /**
-      * To see the result data of allrecords DataFrame
-      */
-    records.show()
-
-  }
-}
-
-case class Fruits(id: Int, name: String, quantity: Int)
-
-```
-
-![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/text1.png)
-
-##### DataFrame Operations in CSV file :
-
-> As an example, the following creates a DataFrame based on the content of a CSV file.
-> Read a csv document named _cars.csv_ with the following content and generate a table based on the schema in the csv document.
-
-```scala
-year,make,model,comment,blank
-"2012","Tesla","S","No comment",
-
-1997,Ford,E350,"Go get one now they are going fast",
-2015,Chevy,Volt
-```
-```scala
-
-object csvFile {
-
-val sc = SparkCommon.sparkContext
-
-val sqlContext = SparkCommon.sparkSQLContext
-
-def main(args: Array[String]) {
-
-val sqlContext = new SQLContext(sc)
-val df = sqlContext.read
-.format("com.databricks.spark.csv")
-.option("header", "true") // Use first line of all files as header
-.option("inferSchema", "true") // Automatically infer data types
-.load("src/main/resources/cars.csv")
- df.show()
- df.printSchema()
-    
-val selectedData = df.select("year", "model")
-selectedData.write
-.format("com.databricks.spark.csv")
-.option("header", "true")
-.save(s"src/main/resources/${UUID.randomUUID()}")
-  println("OK")
-
-  }
-
-}
-```
-
-![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/csv.png)
 
 ##### DataFarme API Example Using Different types of Functionality
 
@@ -930,4 +517,429 @@ carDataFrame.describe("speed").show()
 
 ```
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/describe.png)
+
+
+
+#### Interoperating with RDDs
+
+>  SparkSQL supports two different  types methods for converting existing RDDs into DataFrames:
+
+
+#### 1. Inferring the Schema using Reflection:
+
+
+> The Scala interface for Spark SQL supports automatically converting an RDD containing case classes to a DataFrame.
+> The case class defines the schema of the table.
+> The names of the arguments to the case class are read using reflection and they become the names of the columns.
+> RDD can be implicitly converted to a DataFrame and then be registered as a table.
+> Tables can be used in subsequent SQL statements.
+
+```scala
+
+object InferringTheSchema {
+
+  val sc = SparkCommon.sparkContext
+
+  val sqlContext = SparkCommon.sparkSQLContext
+
+  import sqlContext.implicits._
+
+  def main(args: Array[String]) {
+
+    /**
+      * Create RDD and Apply Transformations
+      */
+
+    val empl = sc.textFile("src/main/resources/fruits.txt")
+      .map(_.split(","))
+      .map(emp => Fruits(emp(0).trim.toInt, emp(1), emp(2).trim.toInt))
+      .toDF()
+
+    /**
+      * Store the DataFrame Data in a Table
+      */
+    empl.registerTempTable("fruits")
+
+    /**
+      * Select Query on DataFrame
+      */
+    val records = sqlContext.sql("SELECT * FROM fruits")
+
+    /**
+      * To see the result data of allrecords DataFrame
+      */
+    records.show()
+
+  }
+}
+
+case class Fruits(id: Int, name: String, quantity: Int)
+
+```
+
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/inferringdataframe.png)
+
+
+###### 2. Programmatically Specifying the Schema:
+
+> Creating DataFrame is through programmatic interface that allows you to construct a schema and then apply it to an existing RDD.
+> DataFrame can be created programmatically with three steps.
+> We Create an RDD of Rows from an Original RDD.
+> Create the schema represented by a StructType matching the structure of Rows in the RDD created in Step first.
+> Apply the schema to the RDD of Rows via createDataFrame method provided by SQLContext.
+
+```scala
+
+object ProgrammaticallySchema {
+  val sc = SparkCommon.sparkContext
+  val schemaOptions = Map("header" -> "true", "inferSchema" -> "true")
+
+  //sc is an existing SparkContext.
+  val sqlContext = new org.apache.spark.sql.SQLContext(sc)
+
+  def main(args: Array[String]) {
+
+    // Create an RDD
+    val fruit = sc.textFile("src/main/resources/fruits.txt")
+
+    // The schema is encoded in a string
+    val schemaString = "id name"
+
+    // Generate the schema based on the string of schema
+    val schema =
+      StructType(
+        schemaString.split(" ").map(fieldName => StructField(fieldName, StringType, true)))
+
+    schema.foreach(println)
+
+    // Convert records of the RDD (fruit) to Rows.
+    val rowRDD = fruit.map(_.split(",")).map(p => Row(p(0), p(1).trim))
+
+    rowRDD.foreach(println)
+
+    // Apply the schema to the RDD.
+    val fruitDataFrame = sqlContext.createDataFrame(rowRDD, schema)
+
+    fruitDataFrame.foreach(println)
+
+    // Register the DataFrames as a table.
+    fruitDataFrame.registerTempTable("fruit")
+
+    /**
+      * SQL statements can be run by using the sql methods provided by sqlContext.
+      */
+    val results = sqlContext.sql("SELECT * FROM fruit")
+    results.show()
+
+
+  }
+
+
+}
+
+
+
+```
+
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/programmaticallydata.png)
+
+
+
+
+
+
+#### Data Sources
+> Spark SQL supports a number of structured data sources. These sources include Hive tables, JSON, and Parquet files.Spark SQL supports operating on a variety of data sources through the DataFrame interface. A DataFrame can be operated on as normal RDDs and can also be registered as a temporary table. Registering a DataFrame as a table allows you to run SQL queries over its data.
+
+
+##### DataFrame Operations in JSON file:
+
+> Here we include some basic examples of structured data processing using DataFrames.
+> As an example, the following creates a DataFrame based on the content of a JSON file.
+> Read a JSON document named _cars.json_ with the following content and generate a table based on the schema in the JSON document.
+
+```scala
+[{"itemNo" : 1, "name" : "ferrari", "speed" : 259 , "weight": 800},  {"itemNo" : 2, "name" : "jaguar", "speed" : 274 , "weight":998},  {"itemNo" : 3, "name" : "mercedes", "speed" : 340 , "weight": 1800},  {"itemNo" : 4, "name" : "audi", "speed" : 345 , "weight": 875},  {"itemNo" : 5, "name" : "lamborghini", "speed" : 355 , "weight": 1490}]
+
+```
+
+```scala
+
+object DataFrameOperations {
+
+  val sc = SparkCommon.sparkContext
+
+  /**
+    * Use the following command to create SQLContext.
+    */
+  val ssc = SparkCommon.sparkSQLContext
+
+  val schemaOptions = Map("header" -> "true", "inferSchema" -> "true")
+
+  def main(args: Array[String]) {
+
+    /**
+      * Create the DataFrame
+      */
+    val cars = "src/main/resources/cars.json"
+
+    /**
+      * read the JSON document
+      * Use the following command to read the JSON document named cars.json.
+      * The data is shown as a table with the fields − itemNo, name, speed and weight.
+      */
+    val empDataFrame: DataFrame = ssc.read.format("json").options(schemaOptions).load(cars)
+
+    /**
+      * Show the Data
+      * If you want to see the data in the DataFrame, then use the following command.
+      */
+    empDataFrame.show()
+
+    /**
+      * printSchema Method
+      * If you want to see the Structure (Schema) of the DataFrame, then use the following command
+      */
+    empDataFrame.printSchema()
+
+    /**
+      * Select Method
+      * Use the following command to fetch name-column among three columns from the DataFrame
+      */
+    empDataFrame.select("name").show()
+
+    /**
+      * Filter used to
+      * cars whose speed is greater than 300 (speed > 300).
+      */
+    empDataFrame.filter(empDataFrame("speed") > 300).show()
+
+    /**
+      * groupBy Method
+      * counting the number of cars who are of the same speed.
+      */
+    empDataFrame.groupBy("speed").count().show()
+
+
+  }
+
+
+}
+
+
+
+```
+##### Show the Data
+
+> If you want to see the data in the DataFrame, then use the following command.
+
+```scala
+
+empDataFrame.show()
+```
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/show.png)
+
+##### printSchema Method
+
+> If you want to see the Structure (Schema) of the DataFrame, then use the following command
+
+```scala
+ empDataFrame.printSchema()
+
+```
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/schema.png)
+
+##### Select Method
+
+> Use the following command to fetch name-column among three columns from the DataFrame
+
+```scala
+
+carDataFrame.select("speed").show()
+
+``` 
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/select.png)
+
+##### Filter Method
+
+> Use the following command to filter whose speed is greater than 300 (speed > 300)from the DataFrame
+
+```scala
+
+carDataFrame.filter(carDataFrame("speed") > 300).show()
+
+``` 
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/filterage.png)
+
+##### DataFrame Operations in Text file:
+
+> As an example, the following creates a DataFrame based on the content of a text file.
+> Read a text document named _employee.txt_ with the following content and generate a table based on the schema in the text document.
+
+```scala
+1, Grapes, 25
+2, Guava, 28
+3, Gooseberry, 39
+4,  Raisins, 23
+5, Naseberry, 23
+```
+```scala
+ val empl = sc.textFile("src/main/resources/fruits.txt")
+      .map(_.split(","))
+      .map(emp => Fruits(emp(0).trim.toInt, emp(1), emp(2).trim.toInt))
+      .toDF()
+
+    /**
+      * Store the DataFrame Data in a Table
+      */
+    empl.registerTempTable("fruits")
+
+    /**
+      * Select Query on DataFrame
+      */
+    val records = sqlContext.sql("SELECT * FROM fruits")
+
+    /**
+      * To see the result data of allrecords DataFrame
+      */
+    records.show()
+
+  }
+}
+
+case class Fruits(id: Int, name: String, quantity: Int)
+
+```
+
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/text1.png)
+
+##### DataFrame Operations in CSV file :
+
+> As an example, the following creates a DataFrame based on the content of a CSV file.
+> Read a csv document named _cars.csv_ with the following content and generate a table based on the schema in the csv document.
+
+```scala
+year,make,model,comment,blank
+"2012","Tesla","S","No comment",
+
+1997,Ford,E350,"Go get one now they are going fast",
+2015,Chevy,Volt
+```
+```scala
+
+object csvFile {
+
+val sc = SparkCommon.sparkContext
+
+val sqlContext = SparkCommon.sparkSQLContext
+
+def main(args: Array[String]) {
+
+val sqlContext = new SQLContext(sc)
+val df = sqlContext.read
+.format("com.databricks.spark.csv")
+.option("header", "true") // Use first line of all files as header
+.option("inferSchema", "true") // Automatically infer data types
+.load("src/main/resources/cars.csv")
+ df.show()
+ df.printSchema()
+    
+val selectedData = df.select("year", "model")
+selectedData.write
+.format("com.databricks.spark.csv")
+.option("header", "true")
+.save(s"src/main/resources/${UUID.randomUUID()}")
+  println("OK")
+
+  }
+
+}
+```
+
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/csv.png)
+
+
+### Dataset
+
+> Dataset is a new experimental interface that tries to provide the benefits of RDDs (strong typing, ability to use powerful lambda functions) with the benefits of Spark SQL’s optimized execution engine. Dataset can be constructed from JVM objects and then manipulated using functional transformations (map, flatMap, filter, etc.).
+
+#### Creating Datasets:
+
+> A Dataset is a strongly-typed, immutable collection of objects that are mapped to a relational schema.
+> Datasets are similar to RDDs, however, instead of using Java Serialization they use a specialized Encoder to serialize the objects for processing or transmitting over the network.
+> Dataset API is a new concept called an encoder, which is responsible for converting between JVM objects and tabular representation.
+> Dataset support for automatically generating encoders for a wide variety of types, including primitive types (e.g. String, Integer, Long), Scala case classes, and Java Beans.
+> Here we are using  text document named _test_file.txt_ with the following content and generate a table based on the schema in the text document.
+
+```scala
+
+JSON is a popular semistructured data format. The simplest way to load JSON data is
+by loading the data as a text file and then mapping over the values with a JSON
+parser. Likewise, we can use our preferred JSON serialization library to write out the
+values to strings, which we can then write out.
+ In Java and Scala we can also work
+with JSON data using a custom Hadoop format.
+ “JSON” on page 172 also shows how to
+load JSON data with Spark SQL.
+
+```
+
+```scala
+package com.tutorial.sparksql
+
+import com.tutorial.utils.SparkCommon
+
+object CreatingDatasets {
+
+  val sc = SparkCommon.sparkContext
+  val sqlContext = new org.apache.spark.sql.SQLContext(sc)
+
+  def main(args: Array[String]) {
+
+    import sqlContext.implicits._
+
+    val lines = sqlContext.read.text("src/main/resources/test_file.txt").as[String]
+    val words = lines
+      .flatMap(_.split(" "))
+      .filter(_ != "")
+      .groupBy(_.toLowerCase)
+      .count()
+      .show()
+
+  }
+}
+
+
+```
+
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/creatingdataset.png)
+
+#### Basic Opeartion 
+
+>  Encoders are also created for case classes.
+
+```scala
+    case class Cars(name: String, kph: Long)
+    val ds = Seq(Cars("lamborghini", 32)).toDS()
+    ds.show()
+```
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/encoderdata.png)
+
+> DataFrames can be converted to a Dataset by providing a class.
+> Mapping will be done by name.
+     
+```scala
+
+   case class Cars(name: String, kph: Long)
+
+    val people = sqlContext.read.json("src/main/resources/cars.json").as[Cars]
+    
+    people.show()
+
+```
+
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/datasetclass.png)
+
+
+
 
