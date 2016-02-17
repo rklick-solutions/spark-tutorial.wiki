@@ -18,6 +18,14 @@ val sqlContext = new org.apache.spark.sql.SQLContext(sc)
 > To make a query against a table, we call the sql() method on the SQLContext. The first thing we need to do is tell Spark SQL about some data to query. In this case we will load some Cars data from JSON, and give it a name by
 registering it as a “Cars1” so we can query it with SQL.
 
+> Here we are using  JSON document named _cars.json_ with the following content and generate a table based on the schema in the JSON document.
+
+```scala
+[{"itemNo" : 1, "name" : "ferrari", "speed" : 259 , "weight": 800},  {"itemNo" : 2, "name" : "jaguar", "speed" : 274 , "weight":998},  {"itemNo" : 3, "name" : "mercedes", "speed" : 340 , "weight": 1800},  {"itemNo" : 4, "name" : "audi", "speed" : 345 , "weight": 875},  {"itemNo" : 5, "name" : "lamborghini", "speed" : 355 , "weight": 1490},{"itemNo" : 6, "name" : "chevrolet", "speed" : 260 , "weight": 900},  {"itemNo" : 7, "name" : "ford", "speed" : 250 , "weight": 1061},  {"itemNo" : 8, "name" : "porche", "speed" : 320 , "weight": 1490},  {"itemNo" : 9, "name" : "bmw", "speed" : 325 , "weight": 1190},  {"itemNo" : 10, "name" : "mercedes-benz", "speed" : 312 , "weight": 1567}]
+
+
+```
+
 ```scala
 object BasicQueryExample {
 
@@ -36,20 +44,36 @@ object BasicQueryExample {
     val result = sqlContext.sql("SELECT * FROM Cars1")
 
     result.show()
-
-    val cars = sqlContext.sql("SELECT COUNT(*) FROM Cars1").collect().foreach(println)
-
-    val result1 = sqlContext.sql("SELECT name, COUNT(*) AS cnt FROM Cars1 WHERE name <> '' GROUP BY name ORDER BY cnt DESC LIMIT 10")
-      .collect().foreach(println)
-
-
-  }
+ }
 
 }
 
 case class Cars1(name: String)
 
+
 ```
+
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/sqldata.png)
+
+
+```scala
+
+    val cars = sqlContext.sql("SELECT COUNT(*) FROM Cars1").collect().foreach(println)
+
+```
+
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/sql2.png)
+
+
+
+```scala
+
+    val result1 = sqlContext.sql("SELECT name, COUNT(*) AS cnt FROM Cars1 WHERE name <> '' GROUP BY name ORDER BY cnt DESC LIMIT 10")
+      .collect().foreach(println)
+
+```
+![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/sql3.png)
+
 
 ### DataFrames
 
