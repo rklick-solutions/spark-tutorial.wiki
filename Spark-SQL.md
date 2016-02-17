@@ -4,13 +4,6 @@
 #### Spark SQL
 > Spark SQL is a component on top of Spark Core that introduces a new data abstraction called SchemaRDD, which provides support for structured and semi-structured data.Spark SQL is to execute SQL queries written using either a basic SQL syntax or HiveQL. Spark SQL can also be used to read data from an existing Hive installation.It provides a programming abstraction called DataFrame and can act as distributed SQL query engine.
 
-#### DataFrames
-> A DataFrame is a distributed collection of data organized into named columns.DataFrames can be constructed from a wide array of sources such as: structured data files, tables in Hive, external databases, or existing RDDs.
-
-#### Dataset
-
-> Dataset is a new experimental interface that tries to provide the benefits of RDDs (strong typing, ability to use powerful lambda functions) with the benefits of Spark SQL’s optimized execution engine. Dataset can be constructed from JVM objects and then manipulated using functional transformations (map, flatMap, filter, etc.).
-
 ##### Create SQL Context
 
 > To create a basic SQLContext, all you need is a SparkContext.
@@ -20,6 +13,54 @@
 val sc = SparkCommon.sparkContext
 val sqlContext = new org.apache.spark.sql.SQLContext(sc)
 ```
+
+##### Basic 
+> Spark SQL can load JSON files and infer the schema based on that data. Here is the code to load the json files, register the data in the temp table called "Cars1" and print out the schema based on that.
+> To make a query against a table, we call the sql() method on the SQLContext. The first thing we need to do is tell Spark SQL about some data to query. In this case we will load some Cars data from JSON, and give it a name by
+registering it as a “Cars1” so we can query it with SQL.
+
+```scala
+object BasicQueryExample {
+
+  val sc = SparkCommon.sparkContext
+  val sqlContext = new org.apache.spark.sql.SQLContext(sc)
+
+  def main(args: Array[String]) {
+
+    import sqlContext.implicits._
+
+    val input = sqlContext.read.json("src/main/resources/cars1.json")
+
+    input.registerTempTable("Cars1")
+
+
+    val result = sqlContext.sql("SELeCT * FROM Cars1")
+
+    result.show()
+
+    val cars = sqlContext.sql("SELECT COUNT(*) FROM Cars1").collect().foreach(println)
+
+    val result1 = sqlContext.sql("SELECT name, COUNT(*) AS cnt FROM Cars1 WHERE name <> '' GROUP BY name ORDER BY cnt DESC LIMIT 10")
+      .collect().foreach(println)
+
+
+  }
+
+}
+
+case class Cars1(name: String)
+
+```
+
+#### DataFrames
+> A DataFrame is a distributed collection of data organized into named columns.DataFrames can be constructed from a wide array of sources such as: structured data files, tables in Hive, external databases, or existing RDDs.
+
+
+#### Dataset
+
+> Dataset is a new experimental interface that tries to provide the benefits of RDDs (strong typing, ability to use powerful lambda functions) with the benefits of Spark SQL’s optimized execution engine. Dataset can be constructed from JVM objects and then manipulated using functional transformations (map, flatMap, filter, etc.).
+
+
 ##### Creating DataFrames
 
 > A DataFrame is a distributed collection of data, which is organized into named columns. Conceptually, it is equivalent to relational tables with good optimization techniques.
