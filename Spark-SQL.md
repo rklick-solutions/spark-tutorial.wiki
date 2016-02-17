@@ -10,6 +10,7 @@
 
 val sc = SparkCommon.sparkContext
 val sqlContext = new org.apache.spark.sql.SQLContext(sc)
+
 ```
 
 ##### Basic Query 
@@ -100,7 +101,7 @@ object CreatingDataFarmes {
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/creatingdataframe.png)
 
 
-##### DataFarme API Example Using Different types of Functionality
+#### DataFarme API Example Using Different types of Functionality
 
 > Diiferent type of DataFrame operatios are :
 
@@ -110,7 +111,7 @@ object CreatingDataFarmes {
 
 > Some Action Operation with examples:
 
-##### show()
+###### show()
 
 > If you want to see top 20 rows of DataFrame in a tabular form then use the following command.
 
@@ -124,7 +125,7 @@ carDataFrame.show()
 
 
 
-##### show(n)
+###### show(n)
 
 > If you want to see n  rows of DataFrame in a tabular form then use the following command.
 
@@ -136,7 +137,7 @@ carDataFrame.show(2)
 
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/shown.png)
 
-##### take()
+###### take()
 
 > take(n) Returns the first n rows in the DataFrame.
 
@@ -148,7 +149,7 @@ carDataFrame.take(2).foreach(println)
 
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/takedata.png)
 
-##### count()
+###### count()
 
 > Returns the number of rows.
 
@@ -159,7 +160,7 @@ carDataFrame.groupBy("speed").count().show()
 ```
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/countdata.png)
 
-##### head()
+###### head()
 
 > head () is used to returns first row.
 
@@ -173,7 +174,7 @@ val resultHead = carDataFrame.head()
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/headdata.png)
 
 
-##### head(n)
+###### head(n)
 
 > head(n) returns first n rows.
 
@@ -186,7 +187,7 @@ val resultHeadNo = carDataFrame.head(3)
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/headn.png)
 
 
-##### first()
+###### first()
 
 > Returns the first row.
 
@@ -200,7 +201,7 @@ val resultHeadNo = carDataFrame.head(3)
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/firstdata.png)
 
 
-##### collect()
+###### collect()
 
 > Returns an array that contains all of Rows in this DataFrame.
 
@@ -217,7 +218,7 @@ val resultCollect = carDataFrame.collect()
 
 ##### Basic DataFrame functions:
 
-##### printSchema()
+###### printSchema()
 
 > If you want to see the Structure (Schema) of the DataFrame, then use the following command.
 
@@ -227,7 +228,7 @@ carDataFrame.printSchema()
 ```
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/printschemadata.png)
 
-##### toDF()
+###### toDF()
 
 >  toDF() Returns a new DataFrame with columns renamed. It  can be quite convenient in conversion from a RDD of tuples into a DataFrame with meaningful names.
 
@@ -241,7 +242,7 @@ val car = sc.textFile("src/main/resources/fruits.txt")
 ```
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/todfdata.png)
 
-##### dtypes()
+###### dtypes()
 
 > Returns all column names and their data types as an array.
 
@@ -252,7 +253,7 @@ carDataFrame.dtypes.foreach(println)
 ```
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/dtypesdata.png)
 
-##### columns ()
+###### columns ()
 
 > Returns all column names as an array.
 
@@ -263,7 +264,7 @@ carDataFrame.columns.foreach(println)
 ```
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/columnsdata.png)
 
-##### cache()
+###### cache()
 
 >  cache() explicitly to store the data into memory. Or data stored in a distributed way in the memory by default.
 
@@ -280,7 +281,7 @@ val resultCache = carDataFrame.filter(carDataFrame("speed") > 300)
 
 ##### Data Frame operations:
 
-##### sort()
+###### sort()
 
 > Returns a new DataFrame sorted by the given expressions.
 
@@ -292,7 +293,7 @@ carDataFrame.sort($"itemNo".desc).show()
 
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/shortdata.png)
 
-##### orderBy()
+###### orderBy()
 
 > Returns a new DataFrame sorted by the specified column(s).
 
@@ -304,7 +305,7 @@ carDataFrame.orderBy(desc("speed")).show()
 
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/orderbydata.png)
 
-##### groupBy()
+###### groupBy()
 
 > counting the number of cars who are of the same speed .
 
@@ -316,7 +317,7 @@ carDataFrame.groupBy("speed").count().show()
 
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/groupbydata.png)
 
-##### na()
+###### na()
 
 > Returns a DataFrameNaFunctions for working with missing data.
 
@@ -328,7 +329,7 @@ carDataFrame.na.drop().show()
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/nadata.png)
 
 
-##### as()
+###### as()
 
 > Returns a new DataFrame with an alias set.
 
@@ -339,7 +340,7 @@ carDataFrame.select(avg($"speed").as("avg_speed")).show()
 
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/asdata.png)
 
-##### alias()
+###### alias()
 
 > Returns a new DataFrame with an alias set. Same as `as`.
 
@@ -352,7 +353,7 @@ carDataFrame.select(avg($"weight").alias("avg_weight")).show()
 
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/aliasdata.png)
 
-##### select()
+###### select()
 
 > To fetch speed-column among all columns from the DataFrame.
 
@@ -364,7 +365,7 @@ carDataFrame.select("speed").show()
 
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/selectdata.png)
 
-#####  filter()
+######  filter()
 
 > filter the employees whose speed is greater than 300 (speed > 300).
 
@@ -376,7 +377,7 @@ carDataFrame.filter(carDataFrame("speed") > 300).show()
 
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/filterdata.png)
 
-##### where()
+###### where()
 
 
 > Filters age using the given SQL expression.
@@ -389,7 +390,7 @@ carDataFrame.where($"speed" > 300).show()
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/wheredata.png)
 
 
-##### agg()
+###### agg()
 
 > Aggregates on the entire DataFrame without groups.
 
@@ -401,7 +402,7 @@ carDataFrame.agg(max($"speed")).show()
 
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/aggdata.png)
 
-##### limit()
+###### limit()
 
 > Returns a new DataFrame by taking the first n rows.The difference between this function and head is that head returns an array while limit returns a new DataFrame.
 
@@ -413,7 +414,7 @@ carDataFrame1.limit(3).show()
 
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/limit.png)
 
-##### unionAll()
+###### unionAll()
 
 > Returns a new DataFrame containing union of rows in this frame and another frame.
 
@@ -425,7 +426,7 @@ carDataFrame.unionAll(empDataFrame2).show()
 
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/unionalldata.png)
 
-##### intersect()
+###### intersect()
 
 > Returns a new DataFrame containing rows only in both this frame and another frame.
 
@@ -436,7 +437,7 @@ carDataFrame1.intersect(carDataFrame).show()
 
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/intersectdata.png)
 
-##### except()
+###### except()
 
 > Returns a new DataFrame containing rows in this frame but not in another frame.
 
@@ -450,7 +451,7 @@ carDataFrame.except(carDataFrame1).show()
 
 
 
-##### withColumn()
+###### withColumn()
 
 >  Returns a new DataFrame by adding a column or replacing the existing column that has the same name.
 
@@ -469,7 +470,7 @@ val coder: (Int => String) = (arg: Int) => {
 
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/withcolumndata.png)
 
-##### withColumnRenamed()
+###### withColumnRenamed()
 
 > Returns a new DataFrame with a column renamed.
 
@@ -480,7 +481,7 @@ empDataFrame2.withColumnRenamed("id", "employeeId").show()
 
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/withcolumnrenameddata.png)
 
-##### drop()
+###### drop()
 
 > Returns a new DataFrame with a column dropped.
 
@@ -491,7 +492,7 @@ carDataFrame.drop("speed").show()
 ```
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/dropdata.png)
 
-##### dropDuplicates()
+###### dropDuplicates()
 
 > Returns a new DataFrame that contains only the unique rows from this DataFrame.
 > This is an alias for distinct.
@@ -504,7 +505,7 @@ carDataFrame.dropDuplicates().show()
 
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/dropduplicates.png)
 
-##### describe()
+###### describe()
 
 > describe returns a DataFrame containing information such as number of non-null entries (count),mean, standard deviation, and minimum and maximum value for each numerical column.
 
@@ -522,7 +523,7 @@ carDataFrame.describe("speed").show()
 >  SparkSQL supports two different  types methods for converting existing RDDs into DataFrames:
 
 
-#### 1. Inferring the Schema using Reflection:
+##### 1. Inferring the Schema using Reflection:
 
 
 > The Scala interface for Spark SQL supports automatically converting an RDD containing case classes to a DataFrame.
@@ -577,7 +578,7 @@ case class Fruits(id: Int, name: String, quantity: Int)
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/inferringdataframe.png)
 
 
-###### 2. Programmatically Specifying the Schema:
+##### 2. Programmatically Specifying the Schema:
 
 > Creating DataFrame is through programmatic interface that allows you to construct a schema and then apply it to an existing RDD.
 > DataFrame can be created programmatically with three steps.
