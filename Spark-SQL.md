@@ -1,10 +1,8 @@
-### Overview
-> Spark’s interface for working with structured and semistructured data. Structured data is any data that has a schema—that is, a known set of fields for each record. When you have this type of data, Spark SQL makes it both easier and more efficient to load and query.There are several ways to interact with Spark SQL including SQL, the DataFrames API and the Datasets API. When computing a result the same execution engine is used, independent of which API/language you are using to express the computation.
+### Spark SQL
+   > Spark SQL is a component on top of Spark Core that introduces a new data  abstraction  called SchemaRDD, which provides support for structured and semi-structured data.Spark SQL is to execute SQL queries written using either a basic SQL syntax or HiveQL. Spark SQL can also be used to read data from an existing Hive installation.It provides a programming abstraction called DataFrame and can act as distributed SQL query engine.
+> Spark’s interface for working with structured and semi structured data. Structured data is any data that has a    schema—that is, a known set of fields for each record. When you have this type of data, Spark SQL makes it both  easier and more efficient to load and query.There are several ways to interact with Spark SQL including SQL, the DataFrames API and the Datasets API. When computing a result the same execution engine is used, independent of which API/language you are using to express the computation.
 
-#### Spark SQL
-> Spark SQL is a component on top of Spark Core that introduces a new data abstraction called SchemaRDD, which provides support for structured and semi-structured data.Spark SQL is to execute SQL queries written using either a basic SQL syntax or HiveQL. Spark SQL can also be used to read data from an existing Hive installation.It provides a programming abstraction called DataFrame and can act as distributed SQL query engine.
-
-##### Create SQL Context
+#### Create SQL Context
 
 > To create a basic SQLContext, all you need is a SparkContext.
 
@@ -34,7 +32,7 @@ object BasicQueryExample {
     input.registerTempTable("Cars1")
 
 
-    val result = sqlContext.sql("SELeCT * FROM Cars1")
+    val result = sqlContext.sql("SELECT * FROM Cars1")
 
     result.show()
 
@@ -53,11 +51,8 @@ case class Cars1(name: String)
 ```
 
 ### DataFrames
+
 > A DataFrame is a distributed collection of data organized into named columns.DataFrames can be constructed from a wide array of sources such as: structured data files, tables in Hive, external databases, or existing RDDs.
-
-
-
-
 
 #### Creating DataFrames
 
@@ -65,8 +60,8 @@ case class Cars1(name: String)
 > A DataFrame can be constructed from an array of different sources such as Hive tables, Structured Data files, external databases, or existing RDDs.
 > Here we are using  JSON document named _cars.json_ with the following content and generate a table based on the schema in the JSON document.
 
-```scala
-[{"itemNo" : 1, "name" : "ferrari", "price" : 52000000 , "kph": 6.1},  {"itemNo" : 2, "name" : "jaguar", "price" : 15000000 , "kph": 3.4},  {"itemNo" : 3, "name" : "mercedes", "price" : 10000000, "kph": 3}, {"itemNo" : 4, "name" : "audi", "price" : 5000000 , "kph": 3.6}, {"itemNo" : 5, "name" : "lamborghini", "price" : 5000000 , "kph": 2.9}]
+[{"itemNo" : 1, "name" : "Ferrari", "speed" : 259 , "weight": 800},  {"itemNo" : 2, "name" : "Jaguar", "speed" : 274 , "weight":998},  {"itemNo" : 3, "name" : "Mercedes", "speed" : 340 , "weight": 1800},  {"itemNo" : 4, "name" : "Audi", "speed" : 345 , "weight": 875},  {"itemNo" : 5, "name" : "Lamborghini", "speed" : 355 , "weight": 1490}]
+
 
 ```
 
