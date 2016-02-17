@@ -1,11 +1,40 @@
 > This tutorial provides a quick introduction to using Spark. It demonstrates the basic functionality of RDD and DataFrame API.We have tried to cover basics of Spark Core, SQL, Streaming, ML and GraphX programming contexts.
 
-### Introduction to Apache Spark
+
+### Spark Core 
+
+> Spark Core contains the basic functionality of Spark, including components for task
+scheduling, memory management, fault recovery, interacting with storage systems,
+and more. Spark Core is also home to the API that defines resilient distributed data‐
+sets (RDDs), which are Spark’s main programming abstraction. RDDs represent a
+collection of items distributed across many compute nodes that can be manipulated
+in parallel. Spark Core provides many APIs for building and manipulating these
+collections.
+
+We are using SparkCommon  from Utils package to run the Examples of  in this tutorial.
+
+```Scala
+object SparkCommon {
+
+  lazy val conf = {
+    new SparkConf(false)
+      .setMaster("local[*]")
+      .setAppName("Spark Tutorial")
+  }
+  lazy val sparkContext = new SparkContext(conf)
+  lazy val sparkSQLContext = SQLContext.getOrCreate(sparkContext)
+  lazy val streamingContext = StreamingContext.getActive()
+    .getOrElse(new StreamingContext(sparkContext, Seconds(2)))
+}
+```
+
+#### Introduction to Apache Spark
 > Apache Spark is a powerful open source processing engine built around speed, ease of use, and sophisticated analytics.It is a cluster computing framework originally developed in the AMPLab at University of California, Berkeley but was later donated to the Apache Software Foundation where it remains today.
 > Apache Spark is a lightning-fast cluster computing technology, designed for fast computation.
 > It is a framework for performing general data analytics on distributed computing cluster like Hadoop.
 > The main feature of Spark is its in-memory cluster computing that increases the processing speed of an application.
 > It provides in memory computations for increase speed and data process over mapreduce.It runs on top of existing hadoop cluster and access hadoop data store (HDFS), can also process structured data in Hive and Streaming data from HDFS,Flume,Kafka,Twitter.
+
 
 #### Features of Apache Spark
 
@@ -38,34 +67,6 @@
 
 > Spark runs on Hadoop, Mesos, standalone, or in the cloud. It can access diverse data sources including HDFS, Cassandra, HBase, S3.
 
-
-#### Spark Core 
-
-> Spark Core contains the basic functionality of Spark, including components for task
-scheduling, memory management, fault recovery, interacting with storage systems,
-and more. Spark Core is also home to the API that defines resilient distributed data‐
-sets (RDDs), which are Spark’s main programming abstraction. RDDs represent a
-collection of items distributed across many compute nodes that can be manipulated
-in parallel. Spark Core provides many APIs for building and manipulating these
-collections.
-
-We are using SparkCommon  from Utils package to run the Examples of  in this tutorial.
-
-```Scala
-object SparkCommon {
-
-  lazy val conf = {
-    new SparkConf(false)
-      .setMaster("local[*]")
-      .setAppName("Spark Tutorial")
-  }
-  lazy val sparkContext = new SparkContext(conf)
-  lazy val sparkSQLContext = SQLContext.getOrCreate(sparkContext)
-  lazy val streamingContext = StreamingContext.getActive()
-    .getOrElse(new StreamingContext(sparkContext, Seconds(2)))
-}
-```
-
 #### Initializing Spark
 
 > Spark program must do is to create a SparkContext object, which tells Spark how to access a cluster. To create a SparkContext you first need to build a SparkConf object that contains information about your application.
@@ -79,6 +80,9 @@ new SparkContext(conf)
 
 `Note:` Only one SparkContext may be active per JVM. You must stop() the active SparkContext before creating a new one.
 
+#### RDDs
+
+> An RDD is an immutable distributed collection of objects. Where Each RDD is split into multiple partitions, which may be computed on different nodes of the cluster. RDDs can contain any type ofScala ,Python , orJava   objects, including user-defined classes.
 
 ##### Create RDDs
 
