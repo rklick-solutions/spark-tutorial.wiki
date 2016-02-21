@@ -125,7 +125,7 @@ object CreatingDataFarmes {
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/creatingdataframe.png)
 
 
-#### DataFarme API Example Using Different types of Functionality
+#### DataFrame API Example Using Different types of Functionality
 
 > Diiferent type of DataFrame operatios are :
 
@@ -391,7 +391,7 @@ carDataFrame.select("speed").show()
 
 ######  filter()
 
-> filter the employees whose speed is greater than 300 (speed > 300).
+> filter the cars whose speed is greater than 300 (speed > 300).
 
 ```scala
 
