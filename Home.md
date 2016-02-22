@@ -1,7 +1,6 @@
 
 ####[Spark Core](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core#spark-core)
- * [Spark Core](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core#spark-core)
- * [Introduction ] (https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core#introduction-to-apache-spark)
+  * [Introduction ] (https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core#introduction-to-apache-spark)
  * [Features ](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core#features-of-apache-spark)
  * [Initializing ](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core#initializing-spark)
  * [RDDs] (https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core#rdds)
@@ -11,7 +10,7 @@
     * [Actions] (https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core#2actions)
 
 #### [Spark SQL](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-SQL#spark-sql)
- * [Spark SQL](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-SQL#spark-sql)
+ * [Introduction](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-SQL#Introduction)
   * [Create SQL Context](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-SQL#create-sql-context)
   * [Basic Query](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-SQL#basic-query) 
  *  [DataFrames](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-SQL#dataframes)
