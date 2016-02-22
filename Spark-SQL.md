@@ -1,4 +1,4 @@
-### Spark SQL
+### Introduction
    > Spark SQL is a component on top of Spark Core that introduces a new data  abstraction  called SchemaRDD, which provides support for structured and semi-structured data.Spark SQL is to execute SQL queries written using either a basic SQL syntax or HiveQL. Spark SQL can also be used to read data from an existing Hive installation.It provides a programming abstraction called DataFrame and can act as distributed SQL query engine.
 > Spark’s interface for working with structured and semi structured data. Structured data is any data that has a    schema—that is, a known set of fields for each record. When you have this type of data, Spark SQL makes it both  easier and more efficient to load and query.There are several ways to interact with Spark SQL including SQL, the DataFrames API and the Datasets API. When computing a result the same execution engine is used, independent of which API/language you are using to express the computation.
 
@@ -125,7 +125,7 @@ object CreatingDataFarmes {
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/creatingdataframe.png)
 
 
-#### DataFarme API Example Using Different types of Functionality
+#### DataFrame API Example Using Different types of Functionality
 
 > Diiferent type of DataFrame operatios are :
 
@@ -391,7 +391,7 @@ carDataFrame.select("speed").show()
 
 ######  filter()
 
-> filter the employees whose speed is greater than 300 (speed > 300).
+> filter the cars whose speed is greater than 300 (speed > 300).
 
 ```scala
 
