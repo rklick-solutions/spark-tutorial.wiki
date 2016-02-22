@@ -790,7 +790,7 @@ carDataFrame.filter(carDataFrame("speed") > 300).show()
 ##### DataFrame Operations in Text file:
 
 > As an example, the following creates a DataFrame based on the content of a text file.
-> Read a text document named _employee.txt_ with the following content and generate a table based on the schema in the text document.
+> Read a text document named _fruits.txt_ with the following content and generate a table based on the schema in the text document.
 
 ```scala
 1, Grapes, 25
