@@ -2,9 +2,6 @@
 
 > This tutorial provides a quick introduction to using Spark. It demonstrates the basic functionality of RDD and DataFrame API.We have tried to cover basics of Spark Core, SQL, Streaming, ML and GraphX programming contexts.
 
-
-### Spark Core 
-
 > Spark Core contains the basic functionality of Spark, including components for task
 scheduling, memory management, fault recovery, interacting with storage systems,
 and more. Spark Core is also home to the API that defines resilient distributed data‐
