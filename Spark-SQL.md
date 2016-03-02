@@ -703,37 +703,37 @@ object DataFrameOperations {
       * Use the following command to read the JSON document named cars.json.
       * The data is shown as a table with the fields − itemNo, name, speed and weight.
       */
-    val empDataFrame: DataFrame = ssc.read.format("json").options(schemaOptions).load(cars)
+    val carDataFrame: DataFrame = ssc.read.format("json").options(schemaOptions).load(cars)
 
     /**
       * Show the Data
       * If you want to see the data in the DataFrame, then use the following command.
       */
-    empDataFrame.show()
+    carDataFrame.show()
 
     /**
       * printSchema Method
       * If you want to see the Structure (Schema) of the DataFrame, then use the following command
       */
-    empDataFrame.printSchema()
+    carDataFrame.printSchema()
 
     /**
       * Select Method
       * Use the following command to fetch name-column among three columns from the DataFrame
       */
-    empDataFrame.select("name").show()
+    carDataFrame.select("name").show()
 
     /**
       * Filter used to
       * cars whose speed is greater than 300 (speed > 300).
       */
-    empDataFrame.filter(empDataFrame("speed") > 300).show()
+    carDataFrame.filter(empDataFrame("speed") > 300).show()
 
     /**
       * groupBy Method
       * counting the number of cars who are of the same speed.
       */
-    empDataFrame.groupBy("speed").count().show()
+    carDataFrame.groupBy("speed").count().show()
 
 
   }
@@ -751,7 +751,7 @@ object DataFrameOperations {
 
 ```scala
 
-empDataFrame.show()
+carDataFrame.show()
 ```
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/show.png)
 
@@ -760,7 +760,7 @@ empDataFrame.show()
 > If you want to see the Structure (Schema) of the DataFrame, then use the following command
 
 ```scala
- empDataFrame.printSchema()
+ carDataFrame.printSchema()
 
 ```
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/schema.png)
