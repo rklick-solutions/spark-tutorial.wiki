@@ -948,9 +948,9 @@ object CreatingDatasets {
 
    case class Cars(name: String, kph: Long)
 
-    val people = sqlContext.read.json("src/main/resources/cars.json").as[Cars]
+    val car = sqlContext.read.json("src/main/resources/cars.json").as[Cars]
     
-    people.show()
+    car.show()
 
 ```
 
