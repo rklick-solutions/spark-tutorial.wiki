@@ -25,7 +25,7 @@
  * [Data Sources](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-SQL#data-sources)
   * [DataFrame Operations in JSON file](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-SQL#dataframe-operations-in-json-file)
   * [DataFrame Operations in Text file](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-SQL#dataframe-operations-in-text-file)
-  * [DataFrame Operations in CSV file](https://github.com/rklick-solutions/sparhttps://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core#initializing-sparkk-tutorial/wiki/Spark-SQL#dataframe-operations-in-csv-file)
+  * [DataFrame Operations in CSV file](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-SQL#dataframe-operations-in-csv-file)
  * [Datasets](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-SQL#dataset)
   * [Creating Datasets](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-SQL#creating-datasets)
   * [Basic Opeartion](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-SQL#basic-opeartion)
