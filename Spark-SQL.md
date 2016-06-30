@@ -771,7 +771,7 @@ carDataFrame.show()
 
 ```scala
 
-carDataFrame.select("speed").show()
+carDataFrame.select("name").show()
 
 ``` 
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/select.png)
