@@ -2,6 +2,17 @@
    > Spark SQL is a component on top of Spark Core that introduces a new data  abstraction  called SchemaRDD, which provides support for structured and semi-structured data.Spark SQL is to execute SQL queries written using either a basic SQL syntax or HiveQL. Spark SQL can also be used to read data from an existing Hive installation.It provides a programming abstraction called DataFrame and can act as distributed SQL query engine.
 > Spark’s interface for working with structured and semi structured data. Structured data is any data that has a    schema—that is, a known set of fields for each record. When you have this type of data, Spark SQL makes it both  easier and more efficient to load and query.There are several ways to interact with Spark SQL including SQL, the DataFrames API and the Datasets API. When computing a result the same execution engine is used, independent of which API/language you are using to express the computation.
 
+#### Create SQL Context
+
+> To create a basic SQLContext, all you need is a SparkContext.
+
+```scala
+
+val sc = SparkCommon.sparkContext
+val sqlContext = new org.apache.spark.sql.SQLContext(sc)
+
+```
+
 ##### Basic Query 
 > Spark SQL can load JSON files and infer the schema based on that data. Here is the code to load the json files, register the data in the temp table called "Cars1" and print out the schema based on that.
 > To make a query against a table, we call the sql() method on the SQLContext. The first thing we need to do is tell Spark SQL about some data to query. In this case we will load some Cars data from JSON, and give it a name by
@@ -18,29 +29,26 @@ registering it as a “Cars1” so we can query it with SQL.
 ```scala
 object BasicQueryExample {
 
+  val sc = SparkCommon.sparkContext
+  val sqlContext = new org.apache.spark.sql.SQLContext(sc)
+
   def main(args: Array[String]) {
 
-    val input = SparkCommon.conf1.read.json("src/main/resources/cars1.json")
+    import sqlContext.implicits._
 
-    input.createOrReplaceTempView("Cars1")
+    val input = sqlContext.read.json("src/main/resources/cars1.json")
+
+    input.registerTempTable("Cars1")
 
 
-    val result = SparkCommon.sqlContext.sql("SELeCT * FROM Cars1")
+    val result = sqlContext.sql("SELECT * FROM Cars1")
 
     result.show()
-
-    SparkCommon.sqlContext.sql("SELECT COUNT(*) FROM Cars1").collect().foreach(println)
-
-    SparkCommon.sqlContext.sql("SELECT name, COUNT(*) AS cnt FROM Cars1 WHERE name <> '' GROUP BY name ORDER BY cnt DESC LIMIT 10")
-      .collect().foreach(println)
-
-
-  }
+ }
 
 }
 
 case class Cars1(name: String)
-
 
 
 ```
@@ -85,20 +93,24 @@ case class Cars1(name: String)
 ```
 
 ```scala
-package tutorial.sparksql
+package com.tutorial.sparksql
 
 import com.tutorial.utils.SparkCommon
 
-/**
-  * Created by ved on 29/10/16.
-  */
 object CreatingDataFarmes {
+
+  val sc = SparkCommon.sparkContext
+
+  /**
+    * Create a Scala Spark SQL Context.
+    */
+  val sqlContext = new org.apache.spark.sql.SQLContext(sc)
 
   def main(args: Array[String]) {
     /**
       * Create the DataFrame
       */
-    val df = SparkCommon.sqlContext.read.json("src/main/resources/cars.json")
+    val df = sqlContext.read.json("src/main/resources/cars.json")
 
     /**
       * Show the Data
@@ -107,7 +119,6 @@ object CreatingDataFarmes {
 
   }
 }
-
 
 ```
 
@@ -547,16 +558,13 @@ carDataFrame.describe("speed").show()
 
 ```scala
 
-  object InferringTheSchema {
-
   def main(args: Array[String]) {
 
     /**
       * Create RDD and Apply Transformations
       */
-    import SparkCommon.conf1.implicits._
 
-    val fruits = SparkCommon.conf1.read.text("src/main/resources/fruits.txt").as[String]
+    val fruits = sc.textFile("src/main/resources/fruits.txt")
       .map(_.split(","))
       .map(frt => Fruits(frt(0).trim.toInt, frt(1), frt(2).trim.toInt))
       .toDF()
@@ -564,12 +572,12 @@ carDataFrame.describe("speed").show()
     /**
       * Store the DataFrame Data in a Table
       */
-    fruits.createOrReplaceTempView("fruits")
+    fruits.registerTempTable("fruits")
 
     /**
       * Select Query on DataFrame
       */
-    val records = SparkCommon.sqlContext.sql("SELECT * FROM fruits")
+    val records = sqlContext.sql("SELECT * FROM fruits")
 
 
     /**
@@ -597,40 +605,52 @@ case class Fruits(id: Int, name: String, quantity: Int)
 ```scala
 
 object ProgrammaticallySchema {
+  val sc = SparkCommon.sparkContext
+  val schemaOptions = Map("header" -> "true", "inferSchema" -> "true")
+
+  //sc is an existing SparkContext.
+  val sqlContext = new org.apache.spark.sql.SQLContext(sc)
 
   def main(args: Array[String]) {
 
-    import SparkCommon.conf1.implicits._
-
-    val fruit = SparkCommon.conf1.sparkContext.textFile("src/main/resources/fruits.txt")
+    // Create an RDD
+    val fruit = sc.textFile("src/main/resources/fruits.txt")
 
     // The schema is encoded in a string
     val schemaString = "id name"
 
     // Generate the schema based on the string of schema
-    val fields = schemaString.split(" ")
-      .map(fieldName => StructField(fieldName, StringType, nullable = true))
-    val schema = StructType(fields)
+    val schema =
+      StructType(
+        schemaString.split(" ").map(fieldName => StructField(fieldName, StringType, true)))
 
-    // Convert records of the RDD (fruit) to Rows
-    val rowRDD = fruit
-      .map(_.split(","))
-      .map(attributes => Row(attributes(0), attributes(1).trim))
+    schema.foreach(println)
 
-    // Apply the schema to the RDD
-    val peopleDF = SparkCommon.conf1.createDataFrame(rowRDD, schema)
+    // Convert records of the RDD (fruit) to Rows.
+    val rowRDD = fruit.map(_.split(",")).map(p => Row(p(0), p(1).trim))
 
-    // Creates a temporary view using the DataFrame
-    peopleDF.createOrReplaceTempView("fruit")
+    rowRDD.foreach(println)
 
-    // SQL can be run over a temporary view created using DataFrames
-    val results = SparkCommon.conf1.sql("SELECT name FROM fruit")
+    // Apply the schema to the RDD.
+    val fruitDataFrame = sqlContext.createDataFrame(rowRDD, schema)
 
-    // The results of SQL queries are DataFrames and support all the normal RDD operations
-    // The columns of a row in the result can be accessed by field index or by field name
-    results.map(attributes => "Name: " + attributes(0)).show()
+    fruitDataFrame.foreach(println)
+
+    // Register the DataFrames as a table.
+    fruitDataFrame.registerTempTable("fruit")
+
+    /**
+      * SQL statements can be run by using the sql methods provided by sqlContext.
+      */
+    val results = sqlContext.sql("SELECT * FROM fruit")
+    results.show()
+
+
   }
+
+
 }
+
 
 
 ```
@@ -660,7 +680,14 @@ object ProgrammaticallySchema {
 
 ```scala
 
-object JSONFile {
+object DataFrameOperations {
+
+  val sc = SparkCommon.sparkContext
+
+  /**
+    * Use the following command to create SQLContext.
+    */
+  val ssc = SparkCommon.sparkSQLContext
 
   val schemaOptions = Map("header" -> "true", "inferSchema" -> "true")
 
@@ -676,40 +703,45 @@ object JSONFile {
       * Use the following command to read the JSON document named cars.json.
       * The data is shown as a table with the fields − itemNo, name, speed and weight.
       */
-    val empDataFrame: DataFrame = SparkCommon.sqlContext.read.format("json").options(schemaOptions).load(cars)
+    val carDataFrame: DataFrame = ssc.read.format("json").options(schemaOptions).load(cars)
 
     /**
       * Show the Data
       * If you want to see the data in the DataFrame, then use the following command.
       */
-    empDataFrame.show()
+    carDataFrame.show()
 
     /**
       * printSchema Method
       * If you want to see the Structure (Schema) of the DataFrame, then use the following command
       */
-    empDataFrame.printSchema()
+    carDataFrame.printSchema()
 
     /**
       * Select Method
       * Use the following command to fetch name-column among three columns from the DataFrame
       */
-    empDataFrame.select("name").show()
+    carDataFrame.select("name").show()
 
     /**
       * Filter used to
       * cars whose speed is greater than 300 (speed > 300).
       */
-    empDataFrame.filter(empDataFrame("speed") > 300).show()
+    carDataFrame.filter(empDataFrame("speed") > 300).show()
 
     /**
       * groupBy Method
       * counting the number of cars who are of the same speed.
       */
-    empDataFrame.groupBy("speed").count().show()
+    carDataFrame.groupBy("speed").count().show()
 
 
   }
+
+
+}
+
+
 
 ```
 
@@ -768,29 +800,20 @@ carDataFrame.filter(carDataFrame("speed") > 300).show()
 5, Naseberry, 23
 ```
 ```scala
- object TextFile {
-
-  def main(args: Array[String]) {
-
-    import SparkCommon.conf1.implicits._
-    /**
-      * Create RDD and Apply Transformations
-      */
-    val fruits = SparkCommon.conf1.read.text("src/main/resources/fruits.txt").as[String]
+ val fruits = sc.textFile("src/main/resources/fruits.txt")
       .map(_.split(","))
       .map(frt => Fruits(frt(0).trim.toInt, frt(1), frt(2).trim.toInt))
       .toDF()
 
-
     /**
       * Store the DataFrame Data in a Table
       */
-    fruits.createOrReplaceTempView("fruits")
+    fruits.registerTempTable("fruits")
 
     /**
       * Select Query on DataFrame
       */
-    val records = SparkCommon.sqlContext.sql("SELECT * FROM fruits")
+    val records = sqlContext.sql("SELECT * FROM fruits")
 
 
     /**
@@ -820,20 +843,33 @@ year,make,model,comment,blank
 ```
 ```scala
 
+object csvFile {
+
+val sc = SparkCommon.sparkContext
+
+val sqlContext = SparkCommon.sparkSQLContext
+
 def main(args: Array[String]) {
-    val df = SparkCommon.sqlContext.read
-      .option("header", "true") // Use first line of all files as header
-      .csv("src/main/resources/cars.csv")
-    df.show()
-    df.printSchema()
-    val selectedData = df.select("year", "model")
-       selectedData.write
-      .option("header", "true")
-    .save(s"src/main/resources/${UUID.randomUUID()}")
-    selectedData.show()
-    println("OK")
+
+val sqlContext = new SQLContext(sc)
+val df = sqlContext.read
+.format("com.databricks.spark.csv")
+.option("header", "true") // Use first line of all files as header
+.option("inferSchema", "true") // Automatically infer data types
+.load("src/main/resources/cars.csv")
+ df.show()
+ df.printSchema()
+    
+val selectedData = df.select("year", "model")
+selectedData.write
+.format("com.databricks.spark.csv")
+.option("header", "true")
+.save(s"src/main/resources/${UUID.randomUUID()}")
+  println("OK")
 
   }
+
+}
 ```
 
 ![alt text](https://github.com/rklick-solutions/spark-tutorial/wiki/images/csv.png)
@@ -865,16 +901,24 @@ load JSON data with Spark SQL.
 ```
 
 ```scala
+package com.tutorial.sparksql
+
+import com.tutorial.utils.SparkCommon
+
+object CreatingDatasets {
+
+  val sc = SparkCommon.sparkContext
+  val sqlContext = new org.apache.spark.sql.SQLContext(sc)
 
   def main(args: Array[String]) {
 
- import SparkCommon.sqlContext.implicits._
+    import sqlContext.implicits._
 
-    val lines = SparkCommon.conf1.read.text("src/main/resources/test_file.txt").as[String]
+    val lines = sqlContext.read.text("src/main/resources/test_file.txt").as[String]
     val words = lines
       .flatMap(_.split(" "))
       .filter(_ != "")
-      .groupByKey(_.toLowerCase)
+      .groupBy(_.toLowerCase)
       .count()
       .show()
 
@@ -902,9 +946,10 @@ load JSON data with Spark SQL.
      
 ```scala
 
-   case class Cars(name: String, speed: Long)
+   case class Cars(name: String, kph: Long)
 
-    val car = SparkCommon.conf1.read.json("src/main/resources/cars.json").as[Cars]
+    val car = sqlContext.read.json("src/main/resources/cars.json").as[Cars]
+    
     car.show()
 
 ```
