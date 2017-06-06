@@ -1,5 +1,5 @@
 
-####[Spark 1.6 Core](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core#spark-core)
+#### [Spark 1.6 Core](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core#spark-core)
   * [Introduction ] (https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core#introduction-to-apache-spark)
  * [Features ](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core#features-of-apache-spark)
  * [Initializing ](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core#initializing-spark)
