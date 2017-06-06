@@ -1,7 +1,7 @@
 
 #### [Spark 1.6 Core](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core#spark-core)
-  * [Introduction ] (https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core#introduction-to-apache-spark)
- * [Features ](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core#features-of-apache-spark)
+  * [introduction to apache spark ] (https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core#introduction-to-apache-spark)
+ * [features of apache spark ](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core#features-of-apache-spark)
  * [Initializing ](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core#initializing-spark)
  * [RDDs] (https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core#rdds)
   * [Create] (https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-Core#create-rdds)
